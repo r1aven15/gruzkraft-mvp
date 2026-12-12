@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кабинет заказчика — ГрузКрафт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="customer" data-nav="jobs">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <a class="logo" href="index.html">
+          <span class="logo__mark logo__mark--sm"><i class="fa-solid fa-truck-fast"></i></span>
+          <span>ГрузКрафт<small>кабинет заказчика</small></span>
+        </a>
+        <button class="sidebar__close" id="sidebarClose" aria-label="Закрыть меню"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="side-nav" id="sideNav" aria-label="Разделы кабинета"></nav>
+      <div class="sidebar__spacer"></div>
+      <div class="side-card">
+        <strong><i class="fa-solid fa-flask"></i> Демо-режим</strong>
+        Данные хранятся в вашем браузере. Можно открыть два окна и увидеть, как ставка появляется у заказчика.
+        <button class="btn btn--ghost btn--sm" data-demo-reset><i class="fa-solid fa-rotate-left"></i> Сбросить данные</button>
+      </div>
+      <div class="side-user">
+        <div class="side-user__avatar" data-user-avatar>АВ</div>
+        <div class="side-user__meta">
+          <strong data-user-name>Анна Ветрова</strong>
+          <span data-user-company>ООО «СибирьАгро»</span>
+        </div>
+        <button class="side-user__logout" data-logout aria-label="Выйти"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app__main">
+      <header class="topbar">
+        <button class="topbar__burger" id="sidebarBurger" aria-label="Открыть меню"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar__title">Кабинет заказчика<span data-user-company>ООО «СибирьАгро»</span></div>
+        <div class="role-switch">
+          <label for="roleSwitch">Роль</label>
+          <select id="roleSwitch" data-role-switch aria-label="Переключить роль">
+            <option value="customer">Заказчик</option>
+            <option value="carrier">Перевозчик</option>
+            <option value="driver">Водитель</option>
+          </select>
+        </div>
+        <div class="topbar__search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Поиск по заявкам и перевозчикам" aria-label="Поиск" />
+        </div>
+        <button class="icon-btn" aria-label="Уведомления">
+          <i class="fa-regular fa-bell"></i><span class="icon-btn__dot"></span>
+        </button>
+        <div class="topbar__user">
+          <div class="avatar avatar--orange" data-user-avatar>АВ</div>
+          <div class="topbar__user-meta">
+            <strong data-user-name>Анна Ветрова</strong>
+            <span data-user-role>Заказчик</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Заявки и ставки</h1>
+            <p>Создавайте заявки, сравнивайте предложения и фиксируйте исполнителя.</p>
+          </div>
+          <div class="page-head__actions">
+            <button class="btn btn--ghost" data-demo-reset><i class="fa-solid fa-rotate-left"></i> Сбросить демо</button>
+            <button class="btn" data-modal-open="createJobModal"><i class="fa-solid fa-plus"></i> Создать заявку</button>
+          </div>
+        </div>
+
+        <section class="kpi-grid" aria-label="Ключевые показатели">
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Активные заявки</span><span class="kpi__icon"><i class="fa-solid fa-clipboard-list"></i></span></div>
+            <div class="kpi__value" id="kpiActive">0</div>
+            <div class="kpi__sub"><span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +24%</span> спрос на перевозки г/г</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Ставок получено</span><span class="kpi__icon kpi__icon--blue"><i class="fa-solid fa-gavel"></i></span></div>
+            <div class="kpi__value" id="kpiBids">0</div>
+            <div class="kpi__sub">по активным заявкам</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Средняя ставка</span><span class="kpi__icon kpi__icon--violet"><i class="fa-solid fa-ruble-sign"></i></span></div>
+            <div class="kpi__value" id="kpiAvg">0 ₽</div>
+            <div class="kpi__sub">ориентир по РФ — 114 ₽/км</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Экономия к бюджету</span><span class="kpi__icon kpi__icon--green"><i class="fa-solid fa-piggy-bank"></i></span></div>
+            <div class="kpi__value" id="kpiSaving">0 ₽</div>
+            <div class="kpi__sub">лучшие ставки против бюджета</div>
+          </div>
+        </section>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn is-active" data-tab-target="jobs"><i class="fa-solid fa-clipboard-list"></i> Мои заявки <span class="count" id="jobsCount">0</span></button>
+          <button class="tab-btn" data-tab-target="analytics"><i class="fa-solid fa-chart-line"></i> Аналитика</button>
+        </div>
+
+        <section class="tab-panel is-active" data-tab-panel="jobs" id="jobs">
+          <div class="flex wrap gap-1 mb-2" role="group" aria-label="Фильтр по статусу">
+            <button class="chip is-active" data-job-filter="all">Все заявки</button>
+            <button class="chip" data-job-filter="searching"><i class="fa-solid fa-magnifying-glass"></i> Поиск</button>
+            <button class="chip" data-job-filter="in_work"><i class="fa-solid fa-truck-fast"></i> В работе</button>
+            <button class="chip" data-job-filter="done"><i class="fa-solid fa-flag-checkered"></i> Выполнено</button>
+          </div>
+          <div class="job-list" id="jobsList"></div>
+        </section>
+
+        <section class="tab-panel" data-tab-panel="analytics" id="analytics">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel__head">
+                <div><h3>Расходы на перевозки</h3><p>Демо-данные за 6 месяцев, ₽</p></div>
+                <span class="badge badge--verify"><i class="fa-solid fa-arrow-trend-up"></i> план</span>
+              </div>
+              <div class="panel__body"><div class="chart" id="chartSpend"></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel__head">
+                <div><h3>Статусы заявок</h3><p>Текущий срез по вашим заявкам</p></div>
+              </div>
+              <div class="panel__body"><div class="chart" id="chartStatuses"></div></div>
+            </div>
+          </div>
+          <div class="panel mt-2">
+            <div class="panel__head"><div><h3>Как читать ставки</h3><p>Три сигнала, которые важнее минимальной цены</p></div></div>
+            <div class="panel__body">
+              <div class="grid-3">
+                <div><div class="weight-pill"><b>Рейтинг</b><span>40% сроки · 30% качество · 30% документы</span></div></div>
+                <div><div class="weight-pill"><b>Документы</b><span>ЭПД, ТТН и страховка груза подтверждены</span></div></div>
+                <div><div class="weight-pill"><b>Срок</b><span>Сравнивайте ETA с датой выгрузки, а не только цену</span></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Модальное окно: создание заявки -->
+  <div class="modal" id="createJobModal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="createJobTitle">
+      <div class="modal__head">
+        <div>
+          <h2 id="createJobTitle">Новая заявка</h2>
+          <p>Заполните маршрут и требования. После публикации заявка появится в ленте перевозчиков.</p>
+        </div>
+        <button class="modal__close" data-modal-close aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="createJobForm" novalidate>
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="jobFrom">Откуда <span class="req">*</span></label>
+              <input class="input" id="jobFrom" type="text" value="Красноярск" placeholder="Красноярск" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="jobTo">Куда <span class="req">*</span></label>
+              <input class="input" id="jobTo" type="text" placeholder="Новосибирск" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="jobDate">Дата загрузки <span class="req">*</span></label>
+              <input class="input" id="jobDate" type="date" data-min-today />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="jobCargo">Тип груза <span class="req">*</span></label>
+              <select class="select" id="jobCargo">
+                <option value="general" selected>Генеральный груз (FTL)</option>
+                <option value="ltl">Сборный груз (LTL)</option>
+                <option value="tent">Тент / фура</option>
+                <option value="ref">Рефрижератор</option>
+                <option value="iso">Изотерм</option>
+                <option value="container">Контейнер</option>
+                <option value="oversized">Негабарит</option>
+                <option value="danger">Опасный груз (ADR)</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="jobWeight">Вес, т <span class="req">*</span></label>
+              <input class="input" id="jobWeight" type="number" min="0.5" max="40" step="0.5" placeholder="18" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="jobVolume">Объём, м³ <span class="req">*</span></label>
+              <input class="input" id="jobVolume" type="number" min="1" max="120" step="1" placeholder="62" />
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label class="checkbox">
+                <input type="checkbox" id="tempToggle" />
+                <span>Требуется температурный режим</span>
+              </label>
+            </div>
+            <div class="form-field form-field--full hidden" id="tempFields">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="tempFrom">Температура от, °C</label>
+                  <input class="input" id="tempFrom" type="number" step="1" placeholder="+2" />
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-field">
+                  <label for="tempTo">Температура до, °C</label>
+                  <input class="input" id="tempTo" type="number" step="1" placeholder="+6" />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <span class="hint">Для рефов и изотермов укажите допустимый диапазон.</span>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label>Требования к документам</label>
+              <div class="flex wrap gap-2 mt-1">
+                <label class="checkbox"><input type="checkbox" name="jobDocs" value="ЭПД" checked /> ЭПД</label>
+                <label class="checkbox"><input type="checkbox" name="jobDocs" value="ТТН" checked /> ТТН</label>
+                <label class="checkbox"><input type="checkbox" name="jobDocs" value="Страховка груза" checked /> Страховка груза</label>
+                <label class="checkbox"><input type="checkbox" name="jobDocs" value="Ветеринарный сертификат" /> Ветсертификат</label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="jobBudget">Бюджет, ₽</label>
+              <input class="input" id="jobBudget" type="number" min="0" step="500" placeholder="рассчитаем по расстоянию" />
+              <span class="hint">Оставьте пустым — подставим ориентир по тарифу.</span>
+            </div>
+            <div class="form-field form-field--full">
+              <label for="jobComment">Комментарий</label>
+              <textarea class="textarea" id="jobComment" rows="3" placeholder="Характер груза, окна погрузки, особенности доступа"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <span class="small muted"><i class="fa-solid fa-lock"></i> Черновик не публикуется</span>
+          <span class="spacer"></span>
+          <button class="btn btn--ghost" type="button" data-modal-close>Отмена</button>
+          <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Опубликовать заявку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

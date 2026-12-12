@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0d1621"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#2a3b4d"/>
+  <text x="32" y="41" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#ff6b2c">ВА</text>
+</svg>

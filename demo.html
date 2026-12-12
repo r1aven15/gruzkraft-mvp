@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Демо-портал — ГрузКрафт</title>
+  <meta name="description" content="Единый вход в демо-экосистему ГрузКрафт: кабинеты заказчика, перевозчика, водителя, путевые листы и презентация проекта." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/demo.css" />
+</head>
+<body class="hub-page" data-page="demo">
+  <header class="hub-header">
+    <div class="container hub-header__inner">
+      <a class="logo logo--light" href="index.html" aria-label="ГрузКрафт — на главную">
+        <span class="logo__mark"><i class="fa-solid fa-truck-fast"></i></span>
+        <span>ГрузКрафт<small>демо-портал</small></span>
+      </a>
+      <nav class="hub-nav" aria-label="Демо-навигация">
+        <a href="index.html">Лендинг</a>
+        <a href="presentation.html"><i class="fa-solid fa-display"></i> Презентация</a>
+        <a href="legal/terms.html">Документы</a>
+        <a class="btn btn--sm" href="dashboard-customer.html"><i class="fa-solid fa-play"></i> Начать демо</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hub-hero">
+      <div class="container hub-hero__grid">
+        <div class="hub-hero__copy">
+          <span class="hub-eyebrow"><span class="dot"></span> DEMO PORTAL · 2026</span>
+          <h1>Один вход во всю <span class="accent">экосистему</span> ГрузКрафт</h1>
+          <p class="hub-lead">
+            Пять живых экранов, три роли и сквозные демо-данные. Начни с заказчика,
+            переключись на перевозчика, проведи рейс и выпусти путевой лист —
+            без регистрации и установки.
+          </p>
+          <div class="hub-actions">
+            <a class="btn btn--lg" href="dashboard-customer.html"><i class="fa-solid fa-building"></i> Я заказчик</a>
+            <a class="btn btn--lg btn--ghost" href="dashboard-carrier.html"><i class="fa-solid fa-truck"></i> Я перевозчик</a>
+            <a class="btn btn--lg btn--ghost" href="presentation.html"><i class="fa-solid fa-display"></i> Презентация</a>
+          </div>
+          <div class="hub-stats" aria-label="Показатели демо">
+            <div><strong id="hubStatJobs">15</strong><span>заявок</span></div>
+            <div><strong id="hubStatCargo">8</strong><span>типов грузов</span></div>
+            <div><strong id="hubStatRoles">3</strong><span>роли</span></div>
+            <div><strong id="hubStatWaybills">2</strong><span>путевых листа</span></div>
+          </div>
+        </div>
+
+        <div class="hub-preview" aria-label="Превью кабинета перевозчика">
+          <div class="hub-preview__glow"></div>
+          <div class="hub-preview__frame hub-preview__frame--main">
+            <img src="assets/screens/carrier.png" alt="Кабинет перевозчика ГрузКрафт" />
+          </div>
+          <div class="hub-preview__frame hub-preview__frame--float">
+            <img src="assets/screens/customer.png" alt="Кабинет заказчика ГрузКрафт" />
+          </div>
+          <span class="hub-preview__badge"><i class="fa-solid fa-bolt"></i> localStorage · без бэкенда</span>
+          <span class="hub-preview__badge hub-preview__badge--alt"><i class="fa-brands fa-github"></i> GitHub Pages</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-section hub-section--light" id="rooms">
+      <div class="container">
+        <div class="hub-section__head">
+          <div>
+            <span class="kicker">Выбери кабинет</span>
+            <h2>Всё, что нужно для сделки</h2>
+          </div>
+          <p>Каждый экран — самостоятельный сценарий. Данные общие: заявка, созданная заказчиком, сразу видна перевозчику.</p>
+        </div>
+
+        <div class="hub-grid">
+          <a class="hub-card" href="dashboard-customer.html">
+            <div class="hub-card__top">
+              <span class="hub-card__icon"><i class="fa-solid fa-building"></i></span>
+              <span class="hub-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <span class="hub-card__label">01 · Заказчик</span>
+            <h3>Создать заявку и выбрать победителя</h3>
+            <p>Маршрут, тип груза, вес, объём, температурный режим и требования к документам.</p>
+            <div class="hub-card__tags"><span>ставки</span><span>KPI</span><span>ЭПД</span></div>
+          </a>
+
+          <a class="hub-card" href="dashboard-carrier.html">
+            <div class="hub-card__top">
+              <span class="hub-card__icon hub-card__icon--orange"><i class="fa-solid fa-truck"></i></span>
+              <span class="hub-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <span class="hub-card__label">02 · Перевозчик</span>
+            <h3>Лента заявок и ставка в один клик</h3>
+            <p>Фильтры по 8 типам грузов и регионам: Красноярск, СФО, вся Россия, ЕАЭС.</p>
+            <div class="hub-card__tags"><span>фильтры</span><span>мои ставки</span><span>рейтинг</span></div>
+          </a>
+
+          <a class="hub-card" href="driver.html">
+            <div class="hub-card__top">
+              <span class="hub-card__icon hub-card__icon--green"><i class="fa-solid fa-mobile-screen-button"></i></span>
+              <span class="hub-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <span class="hub-card__label">03 · Водитель</span>
+            <h3>Рейс в телефоне</h3>
+            <p>Крупные кнопки «На погрузке», «В пути», «Доставлено» и статус путевого листа.</p>
+            <div class="hub-card__tags"><span>мобильный</span><span>статусы</span><span>ЭПЛ</span></div>
+          </a>
+
+          <a class="hub-card" href="waybills.html">
+            <div class="hub-card__top">
+              <span class="hub-card__icon hub-card__icon--blue"><i class="fa-solid fa-file-lines"></i></span>
+              <span class="hub-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <span class="hub-card__label">04 · Путевые листы</span>
+            <h3>ЭПЛ, медосмотр и ГИС ЭПД</h3>
+            <p>Черновик → выпуск → закрытие. Без медосмотра и техконтроля выпуск блокируется.</p>
+            <div class="hub-card__tags"><span>4-С</span><span>QR</span><span>ГосЛог</span></div>
+          </a>
+
+          <a class="hub-card" href="profile.html">
+            <div class="hub-card__top">
+              <span class="hub-card__icon hub-card__icon--violet"><i class="fa-solid fa-shield-halved"></i></span>
+              <span class="hub-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <span class="hub-card__label">05 · Профиль</span>
+            <h3>Взвешенный рейтинг 40 / 30 / 30</h3>
+            <p>Сроки, качество и документы. Бейджи, парк техники, отзывы и проверка ГосЛог.</p>
+            <div class="hub-card__tags"><span>4.87 / 5</span><span>парк</span><span>документы</span></div>
+          </a>
+
+          <a class="hub-card hub-card--feature" href="presentation.html">
+            <div class="hub-card__top">
+              <span class="hub-card__icon"><i class="fa-solid fa-display"></i></span>
+              <span class="hub-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <span class="hub-card__label">06 · Презентация</span>
+            <h3>Красивый питч на 9 слайдов</h3>
+            <p>Рынок, продукт, рейтинг, комплаенс, архитектура и роадмап — для инвестора или партнёра.</p>
+            <div class="hub-card__tags"><span>deck</span><span>market</span><span>roadmap</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-section">
+      <div class="container hub-scenario">
+        <div class="hub-scenario__copy">
+          <span class="kicker kicker--light">Сценарий на 60 секунд</span>
+          <h2>Пройди путь сделки целиком</h2>
+          <p>Так демо выглядит для проверки продукта: один поток данных, четыре экрана, ноль ручной настройки.</p>
+          <div class="hub-scenario__actions">
+            <a class="btn" href="dashboard-customer.html"><i class="fa-solid fa-play"></i> Начать с заявки</a>
+            <button class="btn btn--ghost" type="button" id="hubReset"><i class="fa-solid fa-rotate-left"></i> Сбросить демо</button>
+          </div>
+        </div>
+        <ol class="hub-steps">
+          <li><span>1</span><div><strong>Заказчик создаёт заявку</strong><small>Красноярск → Томск, реф, −18 °C</small></div></li>
+          <li><span>2</span><div><strong>Перевозчик делает ставку</strong><small>Видит заявку в ленте и предлагает цену</small></div></li>
+          <li><span>3</span><div><strong>Заказчик выбирает победителя</strong><small>Заявка уходит в работу, остальные ставки скрываются</small></div></li>
+          <li><span>4</span><div><strong>Водитель ведёт рейс</strong><small>Погрузка → в пути → доставлено + путевой лист</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="hub-section hub-section--light hub-final">
+      <div class="container hub-final__inner">
+        <div>
+          <span class="kicker">Готово к показу</span>
+          <h2>Одна ссылка. Все кабинеты. Живые данные.</h2>
+          <p>Демо работает на GitHub Pages. Любое изменение в `main` автоматически обновляет сайт.</p>
+        </div>
+        <div class="hub-final__actions">
+          <a class="btn btn--lg" href="presentation.html"><i class="fa-solid fa-display"></i> Смотреть презентацию</a>
+          <a class="btn btn--lg btn--ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> На лендинг</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <div class="container hub-footer__inner">
+      <span>© 2026 Анисимов Владимир Олегович · Все права защищены</span>
+      <span><i class="fa-solid fa-location-dot"></i> Красноярск → Россия → ЕАЭС</span>
+      <span class="hub-footer__links">
+        <a href="legal/terms.html">Соглашение</a>
+        <a href="legal/privacy.html">Политика ПДн</a>
+        <a href="legal/consent.html">Согласие</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      try {
+        if (window.Data) {
+          const stats = Data.stats();
+          const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+          set("hubStatJobs", stats.jobs);
+          set("hubStatCargo", Object.keys(Data.CARGO).length);
+          set("hubStatWaybills", Data.waybills("k1").length);
+        }
+      } catch (err) {
+        console.warn("Demo stats unavailable", err);
+      }
+      const reset = document.getElementById("hubReset");
+      if (reset) reset.addEventListener("click", function () {
+        if (!window.Data) return;
+        Data.reset();
+        location.reload();
+      });
+    })();
+  </script>
+</body>
+</html>

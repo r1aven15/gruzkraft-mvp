@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кабинет перевозчика — ГрузКрафт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="carrier" data-nav="feed">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <a class="logo" href="index.html">
+          <span class="logo__mark logo__mark--sm"><i class="fa-solid fa-truck-fast"></i></span>
+          <span>ГрузКрафт<small>кабинет перевозчика</small></span>
+        </a>
+        <button class="sidebar__close" id="sidebarClose" aria-label="Закрыть меню"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="side-nav" id="sideNav" aria-label="Разделы кабинета"></nav>
+      <div class="sidebar__spacer"></div>
+      <div class="side-card">
+        <strong><i class="fa-solid fa-snowflake"></i> Профиль перевозчика</strong>
+        Рейтинг, документы и парк техники — в отдельном разделе. Бейджи видны заказчику в ставках.
+        <a class="btn btn--ghost btn--sm" href="profile.html"><i class="fa-solid fa-arrow-up-right-from-square"></i> Открыть профиль</a>
+      </div>
+      <div class="side-user">
+        <div class="side-user__avatar" data-user-avatar>ДО</div>
+        <div class="side-user__meta">
+          <strong data-user-name>Дмитрий Орлов</strong>
+          <span data-user-company>ООО «ЕнисейРефТранс»</span>
+        </div>
+        <button class="side-user__logout" data-logout aria-label="Выйти"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app__main">
+      <header class="topbar">
+        <button class="topbar__burger" id="sidebarBurger" aria-label="Открыть меню"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar__title">Кабинет перевозчика<span data-user-company>ООО «ЕнисейРефТранс»</span></div>
+        <div class="role-switch">
+          <label for="roleSwitch">Роль</label>
+          <select id="roleSwitch" data-role-switch aria-label="Переключить роль">
+            <option value="customer">Заказчик</option>
+            <option value="carrier" selected>Перевозчик</option>
+            <option value="driver">Водитель</option>
+          </select>
+        </div>
+        <div class="topbar__search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Поиск по заявкам" aria-label="Поиск" />
+        </div>
+        <button class="icon-btn" aria-label="Уведомления">
+          <i class="fa-regular fa-bell"></i><span class="icon-btn__dot"></span>
+        </button>
+        <div class="topbar__user">
+          <div class="avatar avatar--orange" data-user-avatar>ДО</div>
+          <div class="topbar__user-meta">
+            <strong data-user-name>Дмитрий Орлов</strong>
+            <span data-user-role>Перевозчик</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Лента заявок</h1>
+            <p>Фильтруйте по типу груза и региону, предлагайте цену — заказчик увидит ставку сразу.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--ghost" href="driver.html"><i class="fa-solid fa-car-side"></i> Кабинет водителя</a>
+            <a class="btn" href="profile.html"><i class="fa-solid fa-building"></i> Мой профиль</a>
+          </div>
+        </div>
+
+        <section class="kpi-grid" aria-label="Показатели перевозчика">
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Взвешенный рейтинг</span><span class="kpi__icon"><i class="fa-solid fa-star"></i></span></div>
+            <div class="kpi__value" id="kpiRating">0.00</div>
+            <div class="kpi__sub" id="kpiRatingStars"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Рейсов выполнено</span><span class="kpi__icon kpi__icon--green"><i class="fa-solid fa-flag-checkered"></i></span></div>
+            <div class="kpi__value" id="kpiTrips">0</div>
+            <div class="kpi__sub">по данным платформы</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Активных ставок</span><span class="kpi__icon kpi__icon--blue"><i class="fa-solid fa-gavel"></i></span></div>
+            <div class="kpi__value" id="kpiMyBids">0</div>
+            <div class="kpi__sub">ожидают решения заказчика</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Парк техники</span><span class="kpi__icon kpi__icon--violet"><i class="fa-solid fa-truck"></i></span></div>
+            <div class="kpi__value" id="kpiFleet">0</div>
+            <div class="kpi__sub">рефы, тенты, изотермы</div>
+          </div>
+        </section>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn is-active" data-tab-target="feed"><i class="fa-solid fa-list"></i> Лента заявок <span class="count" id="feedCount">0</span></button>
+          <button class="tab-btn" data-tab-target="mybids"><i class="fa-solid fa-gavel"></i> Мои ставки <span class="count" id="myBidsCount">0</span></button>
+          <button class="tab-btn" data-tab-target="analytics"><i class="fa-solid fa-chart-line"></i> Аналитика</button>
+        </div>
+
+        <section class="tab-panel is-active" data-tab-panel="feed" id="feed">
+          <div class="filter-bar">
+            <div class="filter-bar__group">
+              <span class="filter-bar__label">Груз</span>
+              <button class="chip is-active" data-cargo-filter="all">Все</button>
+              <button class="chip" data-cargo-filter="general"><i class="fa-solid fa-boxes-stacked"></i> Генеральный</button>
+              <button class="chip" data-cargo-filter="ltl"><i class="fa-solid fa-pallet"></i> Сборный</button>
+              <button class="chip" data-cargo-filter="tent"><i class="fa-solid fa-truck"></i> Тент</button>
+              <button class="chip" data-cargo-filter="ref"><i class="fa-solid fa-snowflake"></i> Реф</button>
+              <button class="chip" data-cargo-filter="iso"><i class="fa-solid fa-temperature-half"></i> Изотерм</button>
+              <button class="chip" data-cargo-filter="container"><i class="fa-solid fa-box"></i> Контейнер</button>
+              <button class="chip" data-cargo-filter="oversized"><i class="fa-solid fa-triangle-exclamation"></i> Негабарит</button>
+              <button class="chip" data-cargo-filter="danger"><i class="fa-solid fa-biohazard"></i> ADR</button>
+            </div>
+            <span class="filter-bar__spacer"></span>
+            <div class="filter-bar__group">
+              <span class="filter-bar__label">Регион</span>
+              <select class="select" id="regionFilter" aria-label="Регион">
+                <option value="all">Все регионы</option>
+                <optgroup label="Россия">
+                  <option value="kras">Красноярский край</option>
+                  <option value="sfo">Сибирский ФО</option>
+                  <option value="cfo">Центральный ФО</option>
+                  <option value="szfo">Северо-Западный ФО</option>
+                  <option value="ufo">Уральский ФО</option>
+                  <option value="pfo">Приволжский ФО</option>
+                  <option value="yufo">Южный ФО</option>
+                  <option value="skfo">Северо-Кавказский ФО</option>
+                  <option value="dfo">Дальневосточный ФО</option>
+                  <option value="rf">Россия / другое</option>
+                </optgroup>
+                <optgroup label="ЕАЭС">
+                  <option value="eaeu">ЕАЭС / экспорт</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="filter-bar__group">
+              <input class="input" id="feedSearch" type="search" placeholder="Поиск по городу или номеру" aria-label="Поиск по заявкам" />
+            </div>
+          </div>
+          <p class="result-note" id="feedNote"></p>
+          <div class="job-list" id="carrierFeed"></div>
+        </section>
+
+        <section class="tab-panel" data-tab-panel="mybids" id="mybids">
+          <div class="panel">
+            <div class="panel__head">
+              <div><h3>Мои ставки</h3><p>Статус обновляется после решения заказчика</p></div>
+              <a class="btn btn--ghost btn--sm" href="#feed" data-tab-target="feed"><i class="fa-solid fa-list"></i> К ленте</a>
+            </div>
+            <div id="myBids"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-tab-panel="analytics" id="analytics">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel__head">
+                <div><h3>Средние ставки по направлениям</h3><p>Демо-данные платформы, ₽ за рейс</p></div>
+              </div>
+              <div class="panel__body"><div class="chart chart--tall" id="chartDirections"></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel__head">
+                <div><h3>Динамика ставок, ₽/км</h3><p>Реф против тента, 6 месяцев</p></div>
+                <span class="badge badge--time"><i class="fa-solid fa-arrow-up"></i> сезон</span>
+              </div>
+              <div class="panel__body"><div class="chart chart--tall" id="chartDynamics"></div></div>
+            </div>
+          </div>
+          <div class="panel mt-2">
+            <div class="panel__head"><div><h3>Ваш профиль в цифрах</h3><p id="carrierName">—</p></div></div>
+            <div class="panel__body">
+              <div class="grid-2">
+                <div class="score-breakdown">
+                  <div class="score-item">
+                    <div class="score-item__top"><div class="score-item__label">Соблюдение сроков <span>вес 40%</span></div></div>
+                    <div class="score-track"><span style="width:90%"></span></div>
+                    <div class="score-item__hint">Задержки уменьшают показатель автоматически по данным рейсов.</div>
+                  </div>
+                  <div class="score-item">
+                    <div class="score-item__top"><div class="score-item__label">Качество <span>вес 30%</span></div></div>
+                    <div class="score-track score-track--green"><span style="width:80%"></span></div>
+                    <div class="score-item__hint">Средняя оценка заказчиков после закрытия рейса.</div>
+                  </div>
+                  <div class="score-item">
+                    <div class="score-item__top"><div class="score-item__label">Документы <span>вес 30%</span></div></div>
+                    <div class="score-track score-track--orange"><span style="width:90%"></span></div>
+                    <div class="score-item__hint">ЭПД, ТТН и страховка груза влияют на доверие и видимость.</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="weight-pill mb-1"><b>Город</b><span id="carrierCity">—</span></div>
+                  <div class="weight-pill mb-1"><b>ИНН</b><span id="carrierInn">—</span></div>
+                  <div class="weight-pill mb-1"><b>На рынке с</b><span id="carrierSince">—</span></div>
+                  <div class="flex wrap gap-1 mt-1" id="carrierBadges"></div>
+                  <p class="small muted mt-2" id="carrierDescription"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
