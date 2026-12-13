@@ -4485,6 +4485,7 @@ function mainStateWithoutDrivers(source) {
 let cloudWriteChain = Promise.resolve();
 
 function writeStateToCloud() {
+  if (window.__AUTOPARK_TEST_READONLY__) return Promise.resolve();
   const run = () => performCloudWrite();
   const next = v2WriteChain.then(run, run);
   v2WriteChain = next.catch(() => {});
