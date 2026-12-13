@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Путевые листы — ГрузКрафт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="waybills" data-nav="waybills">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <a class="logo" href="index.html">
+          <span class="logo__mark logo__mark--sm"><i class="fa-solid fa-truck-fast"></i></span>
+          <span>ГрузКрафт<small>кабинет перевозчика</small></span>
+        </a>
+        <button class="sidebar__close" id="sidebarClose" aria-label="Закрыть меню"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="side-nav" id="sideNav" aria-label="Разделы кабинета"></nav>
+      <div class="sidebar__spacer"></div>
+      <div class="side-card">
+        <strong><i class="fa-solid fa-file-lines"></i> ЭПЛ и ЭТрН</strong>
+        С 01.09.2026 ЭТрН обязательна. Путевой лист — бумажный или электронный; для маркированного алкоголя ЭПЛ обязателен.
+      </div>
+      <div class="side-user">
+        <div class="side-user__avatar" data-user-avatar>ДО</div>
+        <div class="side-user__meta">
+          <strong data-user-name>Дмитрий Орлов</strong>
+          <span data-user-company>ООО «ЕнисейРефТранс»</span>
+        </div>
+        <button class="side-user__logout" data-logout aria-label="Выйти"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app__main">
+      <header class="topbar">
+        <button class="topbar__burger" id="sidebarBurger" aria-label="Открыть меню"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar__title">Путевые листы<span data-user-company>ООО «ЕнисейРефТранс»</span></div>
+        <div class="role-switch">
+          <label for="roleSwitch">Роль</label>
+          <select id="roleSwitch" data-role-switch aria-label="Переключить роль">
+            <option value="customer">Заказчик</option>
+            <option value="carrier" selected>Перевозчик</option>
+            <option value="driver">Водитель</option>
+          </select>
+        </div>
+        <div class="topbar__search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="waybillSearch" placeholder="Номер, маршрут или водитель" aria-label="Поиск по путевым листам" />
+        </div>
+        <button class="icon-btn" aria-label="Уведомления">
+          <i class="fa-regular fa-bell"></i><span class="icon-btn__dot"></span>
+        </button>
+        <div class="topbar__user">
+          <div class="avatar avatar--orange" data-user-avatar>ДО</div>
+          <div class="topbar__user-meta">
+            <strong data-user-name>Дмитрий Орлов</strong>
+            <span data-user-role>Перевозчик</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Путевые листы</h1>
+            <p>Оформление, предрейсовый медосмотр и техконтроль, выпуск на линию и передача в ГИС ЭПД.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--ghost" href="dashboard-carrier.html#feed"><i class="fa-solid fa-gauge-high"></i> Лента заявок</a>
+            <button class="btn" data-modal-open="waybillModal"><i class="fa-solid fa-plus"></i> Создать путевой лист</button>
+          </div>
+        </div>
+
+        <section class="compliance-strip" aria-label="Регуляторные сроки">
+          <article class="compliance-card compliance-card--now">
+            <span class="compliance-card__date">01.09.2026</span>
+            <strong>ЭТрН обязательна</strong>
+            <p>Транспортная накладная, заказ и заявка — в электронном виде через ГИС ЭПД.</p>
+            <span class="compliance-card__state"><i class="fa-solid fa-circle-check"></i> Учтено</span>
+          </article>
+          <article class="compliance-card">
+            <span class="compliance-card__date">ЭПЛ</span>
+            <strong>Бумага или электронно</strong>
+            <p>Для большинства перевозок электронный путевой лист добровольный. Если сформирован — отправляется в ГИС ЭПД.</p>
+            <span class="compliance-card__state"><i class="fa-solid fa-file-lines"></i> Демо-модуль</span>
+          </article>
+          <article class="compliance-card compliance-card--warn">
+            <span class="compliance-card__date">Маркированный алкоголь</span>
+            <strong>ЭПЛ обязателен</strong>
+            <p>Пиво, сидр, пуаре, медовуха, спиртосодержащая непищевая продукция. Переходный период — до 01.03.2027.</p>
+            <span class="compliance-card__state"><i class="fa-solid fa-triangle-exclamation"></i> Контроль</span>
+          </article>
+          <article class="compliance-card">
+            <span class="compliance-card__date">01.03.2027</span>
+            <strong>Реестр перевозчиков</strong>
+            <p>Регистрация в «ГосЛог» станет обязательной. Проверяйте подрядчиков и свою запись заранее.</p>
+            <a class="compliance-card__state" href="profile.html"><i class="fa-solid fa-arrow-up-right-from-square"></i> Проверить</a>
+          </article>
+        </section>
+
+        <section class="kpi-grid" aria-label="Показатели путевых листов">
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Черновики</span><span class="kpi__icon"><i class="fa-solid fa-pen-ruler"></i></span></div>
+            <div class="kpi__value" id="wbKpiDraft">0</div>
+            <div class="kpi__sub">требуют медосмотра и техконтроля</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Выпущено</span><span class="kpi__icon kpi__icon--blue"><i class="fa-solid fa-road"></i></span></div>
+            <div class="kpi__value" id="wbKpiIssued">0</div>
+            <div class="kpi__sub">на линии сейчас</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">Закрыто</span><span class="kpi__icon kpi__icon--green"><i class="fa-solid fa-flag-checkered"></i></span></div>
+            <div class="kpi__value" id="wbKpiClosed">0</div>
+            <div class="kpi__sub">рейсы завершены</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__top"><span class="kpi__label">В ГИС ЭПД</span><span class="kpi__icon kpi__icon--violet"><i class="fa-solid fa-cloud-arrow-up"></i></span></div>
+            <div class="kpi__value" id="wbKpiSent">0</div>
+            <div class="kpi__sub">электронных документов отправлено</div>
+          </div>
+        </section>
+
+        <div class="flex wrap gap-1 mb-2" role="group" aria-label="Фильтр по статусу">
+          <button class="chip is-active" data-wb-filter="all">Все <span id="wbCountAll">0</span></button>
+          <button class="chip" data-wb-filter="draft"><i class="fa-solid fa-pen-ruler"></i> Черновики</button>
+          <button class="chip" data-wb-filter="issued"><i class="fa-solid fa-road"></i> Выпущены</button>
+          <button class="chip" data-wb-filter="closed"><i class="fa-solid fa-flag-checkered"></i> Закрыты</button>
+        </div>
+
+        <div class="waybill-list" id="waybillList"></div>
+
+        <div class="panel mt-3">
+          <div class="panel__head">
+            <div>
+              <h2>Что важно знать</h2>
+              <p>Коротко о статусе документов на декабрь 2026 года.</p>
+            </div>
+          </div>
+          <div class="panel__body">
+            <ul class="waybill-notes">
+              <li><strong>ЭТрН</strong> — обязательна с 01.09.2026 для коммерческих автоперевозок. Бумага допустима только в исключениях Минтранса.</li>
+              <li><strong>ЭПЛ</strong> — можно бумажный или электронный. Если электронный, его нужно передать в ГИС ЭПД через аккредитованного оператора.</li>
+              <li><strong>Алкоголь</strong> — для маркируемой продукции ЭПЛ обязателен; до 01.03.2027 действует переходный период.</li>
+              <li><strong>ГосЛог</strong> — реестр экспедиторов работает с 01.03.2026, реестр перевозчиков — с 01.03.2027.</li>
+              <li><strong>Демо</strong> — этот модуль не является юридически значимым ЭПЛ и не отправляет данные в реальную ГИС ЭПД.</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="waybillModal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="waybillModalTitle">
+      <div class="modal__head">
+        <div>
+          <h2 id="waybillModalTitle">Новый путевой лист</h2>
+          <p>Заполните рейс, транспорт и предрейсовый контроль. Черновик можно сохранить без осмотров.</p>
+        </div>
+        <button class="modal__close" data-modal-close aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="waybillForm" novalidate>
+        <div class="modal__body">
+          <h3 class="form-section-title">Рейс</h3>
+          <div class="form-grid">
+            <div class="form-field form-field--full">
+              <label for="wbJob">Заявка / рейс <span class="req">*</span></label>
+              <select class="select" id="wbJob"></select>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbTripType">Тип путевого листа</label>
+              <select class="select" id="wbTripType">
+                <option value="daily">Сменный (один день)</option>
+                <option value="route">Маршрутный (несколько дней)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="wbDateFrom">Действует с <span class="req">*</span></label>
+              <input class="input" type="date" id="wbDateFrom" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbDateTo">Действует по <span class="req">*</span></label>
+              <input class="input" type="date" id="wbDateTo" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbOdo">Одометр на выезде, км <span class="req">*</span></label>
+              <input class="input" type="number" id="wbOdo" min="0" step="1" placeholder="184230" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbFuel">Топливо на выезде, л</label>
+              <input class="input" type="number" id="wbFuel" min="0" step="1" placeholder="410" />
+            </div>
+          </div>
+
+          <h3 class="form-section-title">Транспорт и водитель</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="wbVehicle">Транспортное средство <span class="req">*</span></label>
+              <select class="select" id="wbVehicle"></select>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbDriver">Водитель <span class="req">*</span></label>
+              <input class="input" id="wbDriver" placeholder="ФИО" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbLicense">Водительское удостоверение <span class="req">*</span></label>
+              <input class="input" id="wbLicense" placeholder="24 20 774512" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbSnils">СНИЛС <span class="req">*</span></label>
+              <input class="input" id="wbSnils" placeholder="654-321-987 00" />
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <h3 class="form-section-title">Предрейсовый контроль</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="checkbox"><input type="checkbox" id="wbMed" /> Медосмотр пройден</label>
+              <input class="input mt-1" id="wbMedBy" placeholder="Медработник / организация" />
+            </div>
+            <div class="form-field">
+              <label class="checkbox"><input type="checkbox" id="wbTech" /> Техконтроль пройден</label>
+              <input class="input mt-1" id="wbTechBy" placeholder="Механик / ответственный" />
+            </div>
+            <div class="form-field">
+              <label for="wbMode">Формат документа</label>
+              <select class="select" id="wbMode">
+                <option value="electronic">Электронный (ЭПЛ)</option>
+                <option value="paper">Бумажный</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="wbOperator">Оператор ИС ЭПД</label>
+              <select class="select" id="wbOperator">
+                <option value="Оператор ИС ЭПД (демо)">Оператор ИС ЭПД (демо)</option>
+                <option value="Не выбран">Не выбран</option>
+              </select>
+              <span class="hint">Реальная отправка — только через аккредитованного оператора.</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button class="btn btn--ghost" type="button" id="wbSaveDraft">Сохранить черновик</button>
+          <button class="btn" type="submit"><i class="fa-solid fa-road"></i> Выпустить на линию</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="waybillDetailModal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="waybillDetailTitle">
+      <div class="modal__head">
+        <div>
+          <h2 id="waybillDetailTitle">Путевой лист</h2>
+          <p id="waybillDetailSubtitle"></p>
+        </div>
+        <button class="modal__close" data-modal-close aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal__body" id="waybillDetailBody"></div>
+      <div class="modal__foot" id="waybillDetailFoot"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="waybillCloseModal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="waybillCloseTitle">
+      <div class="modal__head">
+        <div>
+          <h2 id="waybillCloseTitle">Закрыть путевой лист</h2>
+          <p>Укажите показания на возвращении. После закрытия документ попадёт в архив рейса.</p>
+        </div>
+        <button class="modal__close" data-modal-close aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="waybillCloseForm" novalidate>
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="wbOdoEnd">Одометр на возвращении, км <span class="req">*</span></label>
+              <input class="input" type="number" id="wbOdoEnd" min="0" step="1" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-field">
+              <label for="wbFuelEnd">Топливо на возвращении, л</label>
+              <input class="input" type="number" id="wbFuelEnd" min="0" step="1" />
+            </div>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button class="btn btn--ghost" type="button" data-modal-close>Отмена</button>
+          <button class="btn" type="submit"><i class="fa-solid fa-flag-checkered"></i> Закрыть рейс</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printArea" aria-hidden="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/waybills.js"></script>
+</body>
+</html>

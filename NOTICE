@@ -1,0 +1,19 @@
+ГрузКрафт — B2B-биржа грузоперевозок
+Copyright (c) 2026 Анисимов Владимир Олегович
+ИНН: 246210947174
+
+Правообладатель: Анисимов Владимир Олегович.
+Связаться по вопросам лицензирования: vsend15@mail.ru
+
+Сторонние компоненты
+--------------------
+- Leaflet — BSD-2-Clause, https://leafletjs.com
+- Apache ECharts — Apache License 2.0, https://echarts.apache.org
+- Font Awesome Free — иконки: CC BY 4.0; шрифты: SIL OFL 1.1; код: MIT,
+  https://fontawesome.com/license/free
+- Inter — SIL Open Font License 1.1, https://rsms.me/inter/
+- OpenStreetMap tiles — данные © OpenStreetMap contributors, ODbL,
+  https://www.openstreetmap.org/copyright
+
+Указанные компоненты используются по их лицензиям. Уведомления об авторских правах
+сторонних компонентов не удаляются и не заменяются лицензией настоящего проекта.

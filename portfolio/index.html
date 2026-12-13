@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Владимир Анисимов — программы для бизнеса</title>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="description" content="Владимир Анисимов — предприниматель и разработчик из Красноярска. B2B-логистика, игры и инструменты. Живые демо, которые можно открыть и потрогать.">
+<meta property="og:title" content="Владимир Анисимов — программы для бизнеса">
+<meta property="og:description" content="Предприниматель и разработчик. Понимаю бизнес и собираю рабочие программы: от идеи до запуска.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://r1aven15.github.io/gruzkraft-mvp/portfolio/">
+<meta property="og:image" content="assets/gruzkraft.jpg">
+<link rel="canonical" href="https://r1aven15.github.io/gruzkraft-mvp/portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Marck+Script&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* Theme: «Сибирский конструктивизм» — тёмный ink, тёплый крем, апельсиновый акцент. */
+  :root {
+    --bg: #070b10;
+    --bg-2: #0b121a;
+    --panel: #0d1621;
+    --panel-2: #101c29;
+    --line: rgba(255,255,255,.10);
+    --line-2: rgba(255,255,255,.18);
+    --text: #eef4f8;
+    --muted: #9bafc0;
+    --dim: #6d8296;
+    --orange: #ff6b2c;
+    --orange-2: #ff8b55;
+    --cream: #f4ead8;
+    --cream-2: #e9dcc5;
+    --ink: #11161c;
+    --mint: #9fe7c7;
+    --display: 'Unbounded', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --hand: 'Marck Script', cursive;
+    --max: 1240px;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 78%);
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(680px 480px at 88% -8%, rgba(255,107,44,.16), transparent 70%),
+      radial-gradient(520px 420px at -8% 28%, rgba(65,130,180,.10), transparent 70%);
+    z-index: 0;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: var(--orange); color: #120b06; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--orange); color: #160c06; padding: 10px 16px; border-radius: 8px; font-weight: 600; }
+  .skip:focus { top: 16px; }
+
+  .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 90; background: transparent; pointer-events: none; }
+  .progress span { display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px max(24px, calc((100vw - var(--max)) / 2));
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    background: rgba(7,11,16,.78);
+    backdrop-filter: blur(16px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-weight: 800; letter-spacing: -.04em; font-size: 18px; }
+  .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255,107,44,.45); border-radius: 12px; background: linear-gradient(145deg, #1a2a3a, #0a121b); color: var(--orange); font-family: var(--mono); font-size: 12px; letter-spacing: -.02em; transform: rotate(-3deg); }
+  .brand small { display: block; margin-top: 2px; color: var(--dim); font-family: var(--mono); font-size: 8px; letter-spacing: .18em; text-transform: uppercase; font-weight: 400; }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-family: var(--mono); transition: color .2s ease; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { text-decoration: none; color: #170d07 !important; background: var(--orange); padding: 11px 17px; border-radius: 999px; font-family: var(--mono); font-size: 12px; font-weight: 500; transition: transform .2s ease, background .2s ease; }
+  .nav-cta:hover { background: var(--orange-2); transform: translateY(-1px); }
+
+  .wrap { width: min(var(--max), calc(100vw - 48px)); margin: 0 auto; position: relative; z-index: 1; }
+  .hero { padding: 72px 0 78px; display: grid; grid-template-columns: 1.04fr .96fr; gap: 54px; align-items: center; }
+  .eyebrow { margin: 0 0 18px; color: var(--orange); font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 9px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px rgba(159,231,199,.75); display: inline-block; }
+  .hero h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(43px, 6vw, 82px); line-height: .97; letter-spacing: -.07em; }
+  .hero h1 .marker { position: relative; display: inline-block; color: var(--orange); z-index: 0; }
+  .hero h1 .marker::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: 5%; height: 17%; background: rgba(255,107,44,.2); transform: rotate(-1.2deg); z-index: -1; }
+  .hero-lead { max-width: 610px; margin: 25px 0 28px; color: var(--muted); font-size: 19px; line-height: 1.6; }
+  .hero-lead b { color: var(--cream); font-weight: 500; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; font-family: var(--mono); font-size: 13px; color: var(--text); transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+  .btn:hover { border-color: var(--orange); transform: translateY(-1px); }
+  .btn-primary { background: var(--orange); border-color: var(--orange); color: #180d06; font-weight: 500; }
+  .btn-primary:hover { background: var(--orange-2); }
+  .btn-arrow { color: currentColor; font-size: 16px; line-height: 1; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; max-width: 540px; }
+  .stat { border-top: 1px solid var(--line); padding-top: 13px; }
+  .stat strong { display: block; font-family: var(--display); font-size: 29px; letter-spacing: -.05em; }
+  .stat span { display: block; color: var(--dim); font-family: var(--mono); font-size: 10px; line-height: 1.45; margin-top: 4px; }
+
+  .hero-collage { position: relative; min-height: 570px; }
+  .portrait-card {
+    position: relative; width: 79%; margin-left: auto; z-index: 2;
+    background: var(--cream); color: var(--ink); border-radius: 26px; padding: 22px 24px 24px;
+    box-shadow: 0 34px 90px rgba(0,0,0,.42); transform: rotate(2deg);
+    overflow: hidden;
+  }
+  .portrait-card::after { content: "ВА"; position: absolute; right: -8px; bottom: -30px; font-family: var(--display); font-weight: 800; font-size: 150px; line-height: 1; letter-spacing: -.1em; color: rgba(17,22,28,.055); pointer-events: none; }
+  .portrait-top { display: flex; justify-content: space-between; gap: 14px; color: #7b6c56; font-family: var(--mono); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; }
+  .hand { margin: 18px 0 0; font-family: var(--hand); font-size: 34px; line-height: 1; color: #c24a1a; transform: rotate(-3deg); }
+  .portrait-card h2 { margin: 6px 0 8px; font-family: var(--display); font-size: clamp(31px, 3.5vw, 45px); line-height: .98; letter-spacing: -.07em; }
+  .portrait-role { margin: 0; color: #655642; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .portrait-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+  .portrait-tags span { border: 1px solid rgba(17,22,28,.18); border-radius: 999px; padding: 6px 9px; font-family: var(--mono); font-size: 9px; color: #4d4233; background: rgba(255,255,255,.35); }
+  .shot-card { position: absolute; left: 0; bottom: 0; width: 63%; z-index: 3; background: var(--panel); border: 1px solid var(--line-2); border-radius: 18px; padding: 8px; transform: rotate(-4deg); box-shadow: 0 28px 70px rgba(0,0,0,.5); }
+  .shot-card img { width: 100%; height: 185px; object-fit: cover; object-position: top center; border-radius: 12px; filter: saturate(.92); }
+  .shot-card span { display: flex; justify-content: space-between; gap: 10px; padding: 9px 4px 2px; color: var(--dim); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+  .shot-card b { color: var(--mint); font-weight: 500; }
+  .sticker { position: absolute; z-index: 4; background: var(--orange); color: #180d06; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 14px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+  .sticker-1 { top: 4px; right: 0; transform: rotate(6deg); }
+  .sticker-2 { right: 12px; bottom: 38px; transform: rotate(-5deg); background: var(--cream); }
+  .hero-collage::before { content: ""; position: absolute; width: 300px; height: 300px; border: 1px dashed rgba(255,107,44,.28); border-radius: 50%; right: -30px; top: 38px; z-index: 1; }
+
+  .marquee { position: relative; z-index: 2; width: 104vw; margin-left: -2vw; padding-left: 2vw; overflow: hidden; background: var(--orange); color: #170d07; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); transform: rotate(-1.1deg); }
+  .marquee-track { display: flex; width: max-content; gap: 30px; padding: 12px 0; font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; animation: marquee 30s linear infinite; }
+  .marquee-track span { display: inline-flex; align-items: center; gap: 30px; white-space: nowrap; }
+  .marquee-track span::after { content: "✦"; font-size: 11px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .section { padding: 90px 0; border-top: 1px solid rgba(255,255,255,.06); }
+  .section-head { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: end; margin-bottom: 38px; }
+  .section-head h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(31px, 4.2vw, 54px); line-height: 1.02; letter-spacing: -.065em; }
+  .section-head p { margin: 0; color: var(--muted); max-width: 610px; }
+  .section-num { color: var(--orange); font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+
+  .about { position: relative; overflow: hidden; background: var(--cream); color: var(--ink); border-top: 0; padding: 94px 0 86px; }
+  .about::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(17,22,28,.13) 1px, transparent 1px); background-size: 22px 22px; opacity: .32; pointer-events: none; }
+  .about .wrap { position: relative; z-index: 1; }
+  .about .section-num { color: #b74418; }
+  .about-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: start; }
+  .about h2 { margin: 0 0 22px; font-family: var(--display); font-weight: 600; font-size: clamp(33px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -.07em; }
+  .about h2 span { color: #b74418; }
+  .about p { margin: 0 0 16px; color: #443d33; max-width: 660px; }
+  .about p b { color: var(--ink); font-weight: 600; }
+  .about-quote { margin: 28px 0 0; font-family: var(--hand); font-size: clamp(26px, 3vw, 34px); line-height: 1.1; color: #b74418; transform: rotate(-1.2deg); }
+  .value-grid { display: grid; gap: 14px; }
+  .value-card { border: 1px solid rgba(17,22,28,.16); background: rgba(255,255,255,.44); border-radius: 18px; padding: 20px 20px 18px; }
+  .value-card > span { display: block; color: #b74418; font-family: var(--mono); font-size: 9px; letter-spacing: .14em; margin-bottom: 9px; }
+  .value-card h3 { margin: 0 0 7px; font-family: var(--display); font-size: 19px; letter-spacing: -.04em; line-height: 1.1; }
+  .value-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #4f463a; }
+  .about-bottom { margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(17,22,28,.15); display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+  .about-label { display: block; margin-bottom: 12px; color: #7b6c56; font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { border: 1px solid rgba(17,22,28,.18); border-radius: 999px; padding: 7px 10px; color: #4d4233; background: rgba(255,255,255,.32); font-family: var(--mono); font-size: 9px; }
+  .about .stack { margin-top: 0; }
+  .about .stack span { border-color: rgba(17,22,28,.18); color: #4d4233; background: rgba(255,255,255,.32); }
+  .hand-note { margin: 18px 0 0; font-family: var(--hand); font-size: 24px; line-height: 1.1; color: #b74418; transform: rotate(-1.5deg); }
+
+  .feature-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 20px; }
+  .feature { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, rgba(16,28,41,.75), rgba(9,15,22,.8)); overflow: hidden; display: flex; flex-direction: column; transition: transform .35s ease, border-color .35s ease; }
+  .feature:hover { transform: translateY(-4px); border-color: rgba(255,107,44,.38); }
+  .feature-media { position: relative; height: 300px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .feature-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .7s ease, filter .7s ease; filter: saturate(.9); }
+  .feature:hover .feature-media img { transform: scale(1.035); filter: saturate(1.05); }
+  .feature-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,11,16,.72), transparent 55%); }
+  .feature-body { padding: 24px 24px 22px; display: flex; flex-direction: column; flex: 1; }
+  .feature-kicker { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .tag { display: inline-flex; align-items: center; padding: 5px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .tag-hot { border-color: rgba(255,107,44,.5); color: var(--orange); }
+  .tag-private { border-color: rgba(159,231,199,.35); color: var(--mint); }
+  .feature h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 600; font-size: 29px; letter-spacing: -.055em; line-height: 1.05; }
+  .feature p { margin: 0 0 16px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .feature ul { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .feature li { color: var(--cream); font-size: 13px; display: flex; gap: 9px; align-items: baseline; }
+  .feature li::before { content: "—"; color: var(--orange); font-family: var(--mono); }
+  .feature-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .link-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 9px 13px; font-family: var(--mono); font-size: 10px; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+  .link-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .link-btn-primary { background: var(--orange); border-color: var(--orange); color: #170d07; }
+  .link-btn-primary:hover { background: var(--orange-2); color: #170d07; }
+  .feature-aside { display: grid; gap: 20px; }
+  .feature-aside .feature-media { height: 210px; }
+  .feature-aside .feature-body { padding: 20px; }
+  .feature-aside h3 { font-size: 22px; }
+  .feature-aside p { font-size: 14px; }
+  .bundle { margin-top: 20px; border: 1px solid rgba(255,107,44,.35); border-radius: var(--radius); background: linear-gradient(120deg, rgba(255,107,44,.12), rgba(16,28,41,.65) 45%, rgba(9,15,22,.8)); padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .bundle h3 { margin: 0 0 6px; font-family: var(--display); font-size: 21px; letter-spacing: -.045em; }
+  .bundle p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+  .bundle a { white-space: nowrap; }
+
+  .game-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .game { grid-column: span 3; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); display: flex; flex-direction: column; transition: transform .35s ease, border-color .35s ease; }
+  .game:nth-child(n+3) { grid-column: span 2; }
+  .game:hover { transform: translateY(-5px); border-color: rgba(255,107,44,.35); }
+  .game-media { height: 230px; overflow: hidden; border-bottom: 1px solid var(--line); position: relative; }
+  .game-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .7s ease; filter: saturate(.9); }
+  .game:hover .game-media img { transform: scale(1.045); }
+  .game-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+  .game h3 { margin: 0 0 6px; font-family: var(--display); font-size: 20px; letter-spacing: -.045em; line-height: 1.1; }
+  .game .genre { color: var(--orange); font-family: var(--mono); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+  .game p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .game .link-btn { margin-top: auto; align-self: flex-start; }
+
+  .experiment { margin-top: 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 26px; background: linear-gradient(120deg, rgba(255,107,44,.1), rgba(16,28,41,.7)); }
+  .experiment-mark { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: var(--orange); color: #170d07; font-family: var(--display); font-size: 23px; font-weight: 800; transform: rotate(-4deg); box-shadow: 0 12px 26px rgba(255,107,44,.22); }
+  .experiment h3 { margin: 0 0 5px; font-family: var(--display); font-size: 22px; letter-spacing: -.045em; }
+  .experiment p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+  .experiment .tag { margin-left: 10px; vertical-align: middle; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .stack span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
+  .security { margin-top: 20px; border-left: 3px solid var(--mint); background: rgba(159,231,199,.06); padding: 16px 18px; border-radius: 0 14px 14px 0; color: var(--muted); font-size: 13px; }
+  .security b { color: var(--cream); }
+
+  .contact-section { background: var(--orange); color: #170d07; padding: 84px 0; position: relative; overflow: hidden; }
+  .contact-section::after { content: "→"; position: absolute; right: 4vw; bottom: -70px; font-family: var(--display); font-size: 360px; line-height: 1; color: rgba(23,13,7,.07); pointer-events: none; }
+  .contact { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; position: relative; z-index: 1; }
+  .contact .section-num { color: rgba(23,13,7,.62); }
+  .contact h2 { margin: 0 0 16px; font-family: var(--display); font-weight: 600; font-size: clamp(38px, 5.6vw, 72px); line-height: .95; letter-spacing: -.075em; }
+  .contact p { margin: 0; color: rgba(23,13,7,.76); max-width: 580px; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .contact-actions .btn { border-color: rgba(23,13,7,.3); color: #170d07; }
+  .contact-actions .btn-primary { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .contact-card { background: var(--ink); color: var(--cream); border-radius: 24px; padding: 24px 24px 20px; box-shadow: 0 30px 70px rgba(23,13,7,.24); transform: rotate(1.2deg); }
+  .contact-card a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(244,234,216,.14); text-decoration: none; font-family: var(--mono); font-size: 12px; }
+  .contact-card a:last-of-type { border-bottom: 0; }
+  .contact-card a:hover { color: var(--orange-2); }
+  .contact-card span { color: rgba(244,234,216,.5); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+  .copy-btn { margin-top: 16px; width: 100%; border: 1px solid rgba(244,234,216,.22); background: transparent; color: var(--cream); border-radius: 999px; padding: 11px 14px; font-family: var(--mono); font-size: 10px; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+  .copy-btn:hover { background: rgba(244,234,216,.08); border-color: var(--orange); }
+
+  footer { border-top: 1px solid rgba(255,255,255,.06); padding: 26px 0 34px; color: var(--dim); font-family: var(--mono); font-size: 10px; display: flex; justify-content: space-between; gap: 20px; }
+
+  html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  html.js .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (max-width: 1080px) {
+    .hero { grid-template-columns: 1fr; gap: 44px; }
+    .hero-collage { min-height: 540px; max-width: 620px; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .feature-aside { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .section-head { grid-template-columns: 1fr; gap: 14px; }
+    .game-grid { grid-template-columns: 1fr 1fr; }
+    .game, .game:nth-child(n+3) { grid-column: span 1; }
+    .about-bottom { grid-template-columns: 1fr; }
+    .bundle { flex-direction: column; align-items: flex-start; }
+    .experiment { grid-template-columns: auto 1fr; }
+    .experiment .link-btn { grid-column: 2; justify-self: start; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { width: calc(100vw - 32px); }
+    .nav { padding: 14px 16px; }
+    .brand span:not(.brand-mark) { display: none; }
+    .hero { padding: 46px 0 58px; }
+    .hero-lead { font-size: 17px; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .hero-collage { min-height: 480px; }
+    .portrait-card { width: 88%; }
+    .shot-card { width: 70%; }
+    .shot-card img { height: 150px; }
+    .sticker-1 { top: -6px; }
+    .sticker-2 { bottom: 14px; }
+    .feature-aside { grid-template-columns: 1fr; }
+    .game-grid { grid-template-columns: 1fr; }
+    .section { padding: 62px 0; }
+    .about { padding: 66px 0 62px; }
+    .experiment { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
+    .experiment .link-btn { grid-column: auto; }
+    .contact-section { padding: 64px 0; }
+    .contact-card { transform: none; }
+    footer { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Владимир Анисимов, на главную">
+    <span class="brand-mark">ВА</span>
+    <span>Владимир Анисимов<small>Красноярск · программы для бизнеса</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Разделы">
+    <a href="#about">Обо мне</a>
+    <a href="#b2b">Продукты</a>
+    <a href="#games">Игры</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a class="nav-cta" href="#contact">Написать</a>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> Открыт к новым проектам · Красноярск</p>
+      <h1>Привет, я <span class="marker">Владимир</span>.<br>Делаю программы,<br>которые работают.</h1>
+      <p class="hero-lead">Предприниматель и разработчик. Много лет в бизнесе и коде: логистика, перевозки, торговля, услуги. <b>Мне легко понять структуру бизнеса</b> — и быстро собрать программу, которая снимает рутину.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#b2b">Смотреть проекты <span class="btn-arrow">↘</span></a>
+        <a class="btn" href="#contact">Написать мне <span class="btn-arrow">→</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>8</strong><span>живых демо<br>в браузере</span></div>
+        <div class="stat"><strong>2</strong><span>B2B-продукта<br>для логистики</span></div>
+        <div class="stat"><strong>5</strong><span>игровых<br>прототипов</span></div>
+      </div>
+    </div>
+
+    <div class="hero-collage" aria-hidden="true">
+      <div class="portrait-card">
+        <div class="portrait-top"><span>Личная карточка</span><span>Красноярск · 2026</span></div>
+        <p class="hand">привет!</p>
+        <h2>Владимир<br>Анисимов</h2>
+        <p class="portrait-role">предприниматель / разработчик</p>
+        <div class="portrait-tags"><span>бизнес</span><span>код</span><span>продукт</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/gruzkraft.jpg" alt="">
+        <span><b>● живое демо</b> ГрузКрафт</span>
+      </div>
+      <div class="sticker sticker-1">без посредников</div>
+      <div class="sticker sticker-2">MVP · быстро</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Логистика</span><span>Игры</span><span>Инструменты</span><span>MVP</span><span>Красноярск → РФ</span><span>Без посредников</span>
+      <span>Логистика</span><span>Игры</span><span>Инструменты</span><span>MVP</span><span>Красноярск → РФ</span><span>Без посредников</span>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <div class="section-num">01 / Обо мне</div>
+          <h2>Не просто пишу код. <span>Понимаю, как устроен бизнес.</span></h2>
+          <p>Я Владимир Олегович Анисимов. Предприниматель и разработчик из Красноярска. Много лет работаю с бизнесом: логистика и перевозки, торговля и услуги, производство, финансы, маркетплейсы. Поэтому мне не нужно объяснять, что такое рейс, ставка, маржа или дебиторка — я говорю на этом языке.</p>
+          <p>Мне нравится брать задачу, где всё держится на Excel, звонках и «так исторически сложилось», и превращать её в систему, в которой понятно, что происходит и что делать дальше.</p>
+          <p class="about-quote">«Сложное — это просто то, что ещё не разложили по шагам».</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card reveal">
+            <span>01 / Понять</span>
+            <h3>Разбираюсь в процессе</h3>
+            <p>Смотрю, как бизнес работает сейчас, нахожу узкое место и предлагаю решение без лишней теории.</p>
+          </article>
+          <article class="value-card reveal">
+            <span>02 / Собрать</span>
+            <h3>Делаю MVP</h3>
+            <p>Собираю рабочую версию, которую можно открыть, потрогать и показать команде или клиентам.</p>
+          </article>
+          <article class="value-card reveal">
+            <span>03 / Запустить</span>
+            <h3>Довожу до работы</h3>
+            <p>Подключаю данные, документы, оплату и поддержку. Не бросаю на полпути.</p>
+          </article>
+        </div>
+      </div>
+      <div class="about-bottom">
+        <div class="reveal">
+          <span class="about-label">С чем работал</span>
+          <div class="chips"><span>логистика</span><span>перевозки</span><span>торговля</span><span>услуги</span><span>производство</span><span>финансы</span><span>маркетплейсы</span><span>IT</span></div>
+          <p class="hand-note">Не конвейер: беру задачу и погружаюсь в процесс.</p>
+        </div>
+        <div class="reveal">
+          <span class="about-label">Инструменты</span>
+          <div class="stack" aria-label="Технологии">
+            <span>HTML / CSS / JS</span><span>Three.js</span><span>Python / Flask</span><span>Firebase</span><span>PWA</span><span>Android</span><span>Leaflet</span><span>ECharts</span><span>REST / API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="b2b">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-num">02 / B2B</div>
+          <h2>Логистика, где ошибка стоит дорого</h2>
+        </div>
+        <p>Два продукта для перевозчиков и грузовладельцев. Оба можно открыть в браузере: без регистрации, установки и «оставьте заявку».</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature-media"><img src="assets/gruzkraft.jpg" alt="Интерфейс биржи ГрузКрафт" loading="lazy"></div>
+          <div class="feature-body">
+            <div class="feature-kicker"><span class="tag tag-hot">Флагман</span><span class="tag tag-private">исходники закрыты</span></div>
+            <h3>ГрузКрафт</h3>
+            <p>B2B-биржа сложных грузов: рефрижераторы, изотерм, негабарит, опасные. Заявки, ставки, выбор перевозчика, взвешенный рейтинг и демо-ЭПД.</p>
+            <ul>
+              <li>рефы и температурный режим</li>
+              <li>рейтинг: сроки, качество, документы</li>
+              <li>профиль перевозчика, парк, страховка</li>
+              <li>путевые листы и экран водителя</li>
+            </ul>
+            <div class="feature-links">
+              <a class="link-btn link-btn-primary" href="https://r1aven15.github.io/gruzkraft-mvp/demo.html" target="_blank" rel="noopener">Открыть демо ↗</a>
+              <a class="link-btn" href="https://r1aven15.github.io/gruzkraft-mvp/partners/gruzkraft-autopark-offer.html" target="_blank" rel="noopener">КП по двум продуктам</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="feature-aside">
+          <article class="feature reveal">
+            <div class="feature-media"><img src="assets/autopark.jpg" alt="Дашборд Автопарк Контроль" loading="lazy"></div>
+            <div class="feature-body">
+              <div class="feature-kicker"><span class="tag">Учёт</span><span class="tag tag-private">демо-сборка</span></div>
+              <h3>Автопарк Контроль</h3>
+              <p>Рейсы, ГСМ, сервис, зарплата, налоги, документы и ГЛОНАСС. PWA и Android APK.</p>
+              <div class="feature-links">
+                <a class="link-btn link-btn-primary" href="https://r1aven15.github.io/gruzkraft-mvp/autopark/" target="_blank" rel="noopener">Открыть демо ↗</a>
+                <a class="link-btn" href="https://r1aven15.github.io/gruzkraft-mvp/autopark/autopark-control-v2.2.apk" target="_blank" rel="noopener">Android APK</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-body">
+              <div class="feature-kicker"><span class="tag tag-hot">Связка</span><span class="tag">один контур</span></div>
+              <h3>Заявка → рейс</h3>
+              <p>Биржа находит загрузку, автопарк ведёт рейс. Документы, топливо, деньги и рейтинг не расходятся по разным окнам.</p>
+              <div class="feature-links">
+                <a class="link-btn" href="https://r1aven15.github.io/gruzkraft-mvp/partners/gruzkraft-autopark-offer.html" target="_blank" rel="noopener">Как это работает ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="bundle reveal">
+        <div>
+          <h3>Два продукта — один контур перевозчика</h3>
+          <p>Партнёрская модель: пилот на 1–3 клиентах, затем revenue share или лицензия. Без продажи исходного кода.</p>
+        </div>
+        <a class="link-btn link-btn-primary" href="https://r1aven15.github.io/gruzkraft-mvp/partners/gruzkraft-autopark-offer.html" target="_blank" rel="noopener">Смотреть КП ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-num">03 / Игры и эксперименты</div>
+          <h2>Прототипы, в которые можно играть</h2>
+        </div>
+        <p>3D и hex-стратегии, танковый шутер, детская игра и один инструмент для приложений. Всё работает в браузере; часть проектов имеет Android-сборку.</p>
+      </div>
+
+      <div class="game-grid">
+        <article class="game reveal">
+          <div class="game-media"><img src="assets/stellar.jpg" alt="Stellar Frontier: Exodus" loading="lazy"></div>
+          <div class="game-body">
+            <div class="genre">3D · 4X · космос</div>
+            <h3>Stellar Frontier: Exodus</h3>
+            <p>Изометрическая стратегия-колонизатор: флот, планеты, ресурсы, кампания. Three.js.</p>
+            <a class="link-btn" href="https://r1aven15.github.io/stellar-frontier/" target="_blank" rel="noopener">Играть ↗</a>
+          </div>
+        </article>
+
+        <article class="game reveal">
+          <div class="game-media"><img src="assets/ark.jpg" alt="КОВЧЕГ · Наследие" loading="lazy"></div>
+          <div class="game-body">
+            <div class="genre">3D · 4X · постапокалипсис</div>
+            <h3>КОВЧЕГ · Наследие</h3>
+            <p>Прототип 3D 4X-стратегии: новый мир, поселения, ресурсы и выживание. Three.js.</p>
+            <a class="link-btn" href="https://r1aven15.github.io/ark-legacy/" target="_blank" rel="noopener">Играть ↗</a>
+          </div>
+        </article>
+
+        <article class="game reveal">
+          <div class="game-media"><img src="assets/hex.jpg" alt="ЭПОХИ" loading="lazy"></div>
+          <div class="game-body">
+            <div class="genre">hex · 4X · империя</div>
+            <h3>ЭПОХИ</h3>
+            <p>Империя на гексах: города, технологии, армия и дипломатия. Быстрый изометрический прототип.</p>
+            <a class="link-btn" href="https://r1aven15.github.io/hex-epoch/" target="_blank" rel="noopener">Играть ↗</a>
+          </div>
+        </article>
+
+        <article class="game reveal">
+          <div class="game-media"><img src="assets/neon.jpg" alt="NEON TANK 3D" loading="lazy"></div>
+          <div class="game-body">
+            <div class="genre">3D · survival · shooter</div>
+            <h3>NEON TANK 3D</h3>
+            <p>Танковый survival-shooter в неоновой пустыне. Волны врагов, апгрейды, Android APK.</p>
+            <a class="link-btn" href="https://r1aven15.github.io/neon-tank-3d/" target="_blank" rel="noopener">Играть ↗</a>
+          </div>
+        </article>
+
+        <article class="game reveal">
+          <div class="game-media"><img src="assets/gorodok.jpg" alt="Городок Фонарей" loading="lazy"></div>
+          <div class="game-body">
+            <div class="genre">kids · 3D · история</div>
+            <h3>Городок Фонарей</h3>
+            <p>Детская игра с кабинетом родителя: ребёнок исследует мир, взрослый видит прогресс.</p>
+            <a class="link-btn" href="https://r1aven15.github.io/gorodok-fonarey/" target="_blank" rel="noopener">Играть ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="experiment reveal">
+        <div class="experiment-mark">N</div>
+        <div>
+          <h3>НУКЛОН <span class="tag">эксперимент</span></h3>
+          <p>Карманная среда для приложений, сделанных с ИИ. Локально, офлайн, без аккаунтов.</p>
+        </div>
+        <a class="link-btn" href="https://r1aven15.github.io/sota/" target="_blank" rel="noopener">Открыть демо ↗</a>
+      </div>
+
+      <div class="security reveal">
+        <b>Про исходники.</b> В портфолио только живые демо и публичные сборки. Рабочий код B2B-продуктов — в закрытом контуре. Для игр и экспериментов часть кода может быть открыта — это осознанный выбор, а не утечка.
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <div class="section-num">04 / Контакт</div>
+        <h2>Давайте сделаем<br>что-то рабочее.</h2>
+        <p>Расскажите задачу. Я задам вопросы, покажу похожие решения и скажу честно, что можно сделать быстро, а что требует времени. Красноярск, работаю по РФ.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:vsend15@mail.ru">Написать письмо <span class="btn-arrow">→</span></a>
+          <a class="btn" href="tel:+79835024566">Позвонить</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <a href="mailto:vsend15@mail.ru"><span>Email</span> vsend15@mail.ru</a>
+        <a href="tel:+79835024566"><span>Телефон</span> +7 983 502-45-66</a>
+        <a href="https://github.com/r1aven15" target="_blank" rel="noopener"><span>GitHub</span> r1aven15 ↗</a>
+        <button class="copy-btn" type="button" data-copy="vsend15@mail.ru">Скопировать email</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Владимир Анисимов · Красноярск</span>
+  <span>Делаю программы для бизнеса · HTML/CSS/JS</span>
+</footer>
+
+<script>
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((el) => io.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  const progressBar = document.getElementById('progressBar');
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? doc.scrollTop / max : 0})`;
+  };
+  document.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Скопировано ✓';
+        setTimeout(() => { button.textContent = 'Скопировать email'; }, 1800);
+      } catch {
+        window.location.href = `mailto:${text}`;
+      }
+    });
+  });
+</script>
+</body>
+</html>

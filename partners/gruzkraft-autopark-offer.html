@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<title>ГрузКрафт + Автопарк Контроль — партнёрское предложение</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: #13263a;
+    background: #eef2f6;
+    font-size: 10.2px;
+    line-height: 1.45;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 14mm 15mm 13mm;
+    position: relative;
+    page-break-after: always;
+    background: #fff;
+    margin: 0 auto 8mm;
+    box-shadow: 0 6px 24px rgba(11, 34, 57, 0.08);
+  }
+  .page:last-child { page-break-after: auto; }
+  .topline { height: 5px; background: #ff6b2c; position: absolute; top: 0; left: 0; right: 0; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8mm; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: #0b2239; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; letter-spacing: -0.04em; }
+  .brand strong { display: block; font-size: 17px; letter-spacing: -0.04em; }
+  .brand span { display: block; font-size: 8px; letter-spacing: 0.16em; color: #6b7d8e; text-transform: uppercase; }
+  .meta { text-align: right; font-size: 8.5px; color: #6b7d8e; line-height: 1.5; }
+  .kicker { color: #ff6b2c; font-size: 8px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
+  h1 { margin: 0 0 5mm; font-size: 29px; line-height: 1.03; letter-spacing: -0.05em; }
+  h2 { margin: 0 0 3mm; font-size: 15px; letter-spacing: -0.025em; }
+  h3 { margin: 0 0 1.5mm; font-size: 10.5px; }
+  p { margin: 0 0 3mm; }
+  .lead { font-size: 12px; color: #34495e; max-width: 172mm; }
+  .accent { color: #d9541d; font-weight: 700; }
+  .quote { margin: 5mm 0; padding: 4mm 5mm; border-left: 4px solid #ff6b2c; background: #fff6f1; font-size: 11px; font-weight: 600; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .card { border: 1px solid #dce4eb; border-radius: 3mm; padding: 3.5mm; background: #fff; }
+  .card h3 { color: #0b2239; }
+  .card p, .card li { color: #41566b; }
+  .card--dark { background: #0b2239; border-color: #0b2239; color: #fff; }
+  .card--dark h3 { color: #fff; }
+  .card--dark p, .card--dark li { color: #c6d3df; }
+  .card--orange { background: #fff6f1; border-color: #ffd7c4; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin-bottom: 1.2mm; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin: 4mm 0 4mm; }
+  .stat { border: 1px solid #dce4eb; border-radius: 3mm; padding: 3mm; }
+  .stat strong { display: block; font-size: 19px; letter-spacing: -0.05em; color: #0b2239; }
+  .stat span { display: block; margin-top: 1mm; color: #6b7d8e; font-size: 8.2px; }
+  .stat--orange strong { color: #d9541d; }
+  .stat--green strong { color: #16856b; }
+  .table { width: 100%; border-collapse: collapse; font-size: 9px; }
+  .table th { background: #0b2239; color: #fff; text-align: left; padding: 2.2mm 2.4mm; font-weight: 600; }
+  .table td { border-bottom: 1px solid #e2e8ee; padding: 2mm 2.4mm; vertical-align: top; }
+  .table tr:nth-child(even) td { background: #f7f9fb; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin-top: 3mm; }
+  .step { border-top: 3px solid #ff6b2c; background: #f7f9fb; padding: 3mm; }
+  .step b { display: block; font-size: 9px; color: #d9541d; margin-bottom: 1mm; }
+  .step strong { display: block; font-size: 10px; margin-bottom: 1mm; }
+  .step span { font-size: 8.2px; color: #52677a; }
+  .note { font-size: 8.2px; color: #6b7d8e; }
+  .footer { position: absolute; left: 15mm; right: 15mm; bottom: 9mm; border-top: 1px solid #dce4eb; padding-top: 2.5mm; display: flex; justify-content: space-between; color: #7b8c9b; font-size: 7.5px; }
+  .links { font-size: 9px; line-height: 1.8; }
+  .links a { color: #0b5f9e; text-decoration: none; }
+  .tag { display: inline-block; padding: 1.2mm 2.2mm; border-radius: 999px; background: #eaf3fb; color: #0b5f9e; font-size: 8px; font-weight: 600; margin: 0 1mm 1mm 0; }
+  .small { font-size: 9px; }
+  .flow { display: flex; align-items: stretch; gap: 1.2mm; margin: 4mm 0 5mm; }
+  .flow-step { flex: 1; border: 1px solid #dce4eb; border-radius: 2.5mm; padding: 2.5mm 2mm; background: #f7f9fb; }
+  .flow-step b { display: block; color: #0b2239; font-size: 9px; margin-bottom: 1mm; }
+  .flow-step span { display: block; color: #5b7083; font-size: 7.8px; line-height: 1.35; }
+  .flow-arrow { align-self: center; color: #ff6b2c; font-weight: 900; font-size: 14px; }
+  .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .model { border: 1px solid #dce4eb; border-radius: 3mm; padding: 3.2mm; background: #fff; }
+  .model--best { border-color: #ff6b2c; background: #fffaf7; }
+  .model h3 { margin-bottom: 1mm; }
+  .model .badge { display: inline-block; background: #0b2239; color: #fff; border-radius: 999px; padding: 0.8mm 2mm; font-size: 7.5px; font-weight: 700; margin-bottom: 1.5mm; }
+  .model--best .badge { background: #ff6b2c; }
+  .model p, .model li { font-size: 8.8px; color: #41566b; }
+  .model ul { padding-left: 3.8mm; }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 3mm 0; }
+  .kpi div { background: #f7f9fb; border: 1px solid #e2e8ee; border-radius: 2.5mm; padding: 2.5mm; }
+  .kpi b { display: block; font-size: 15px; color: #0b2239; letter-spacing: -0.04em; }
+  .kpi span { display: block; color: #6b7d8e; font-size: 7.8px; margin-top: 0.5mm; }
+  .contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4mm; margin-top: 4mm; }
+  .contact .card { padding: 3.2mm; }
+  .signature { margin-top: 3mm; font-size: 9px; color: #52677a; }
+  @media screen {
+    body { padding: 8mm 0; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 4mm 0 3mm; }
+  .demo-card { display: flex; gap: 3mm; align-items: center; border: 1px solid #dce4eb; border-radius: 3mm; padding: 3mm; background: #fff; text-decoration: none; color: inherit; }
+  .demo-card:hover { border-color: #ff6b2c; }
+  .demo-qr { flex: 0 0 27mm; width: 27mm; height: 27mm; border: 1px solid #e2e8ee; border-radius: 2mm; padding: 1.5mm; background: #fff; }
+  .demo-qr img { display: block; width: 100%; height: 100%; }
+  .demo-card h3 { margin: 0 0 1mm; color: #0b2239; }
+  .demo-card p { margin: 0 0 1mm; font-size: 8.6px; color: #52677a; }
+  .demo-card .url { display: block; font-size: 7.3px; color: #0b5f9e; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="topline"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">ГК</div>
+      <div><strong>ГрузКрафт</strong><span>freight exchange</span></div>
+    </div>
+    <div class="meta">Партнёрам по ЭЦП, ЭДО, 1С<br>и факторингу<br>Красноярск · Сибирь · Россия<br>2026</div>
+  </header>
+
+  <div class="kicker">Партнёрское предложение</div>
+  <h1>Два продукта.<br>Один контур<br>перевозчика.</h1>
+  <p class="lead">«ГрузКрафт» — биржа сложных грузов. «Автопарк Контроль» — учёт автопарка. Вместе они закрывают путь груза: <b>заявка → рейс → документы → деньги → рейтинг</b>. Не два приложения «на выбор», а один процесс.</p>
+
+  <div class="quote">Сначала запускаем на ваших клиентах. Потом делим выручку. Без продажи исходного кода и без обещаний, которые нельзя проверить.</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Что уже готово</h3>
+      <ul>
+        <li>MVP биржи: заявки, ставки, выбор перевозчика;</li>
+        <li>профиль, рейтинг, путевые листы, демо-ЭПД;</li>
+        <li>учёт автопарка: рейсы, ГСМ, налоги, документы;</li>
+        <li>ГЛОНАСС, PWA/APK, выгрузка в 1С/Excel;</li>
+        <li>живые демо для показа клиенту.</li>
+      </ul>
+    </div>
+    <div class="card card--dark">
+      <h3>Что предлагаем</h3>
+      <ul>
+        <li>совместный запуск на 1–3 клиентах;</li>
+        <li>несколько моделей сотрудничества;</li>
+        <li>лицензию на продажу без передачи кода;</li>
+        <li>доработки, обучение и поддержку с нашей стороны;</li>
+        <li>рост выручки с одной клиентской базы.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stats" style="margin-top:6mm">
+    <div class="stat"><strong>2</strong><span>продукта в одном портфеле</span></div>
+    <div class="stat"><strong>1</strong><span>контур: заявка → рейс → документы</span></div>
+    <div class="stat stat--orange"><strong>20%</strong><span>автору с выручки, партнёру — 80%</span></div>
+  </div>
+
+  <p class="note" style="margin-top:3mm">Демо:
+    <a href="https://r1aven15.github.io/gruzkraft-mvp/demo.html">ГрузКрафт</a> ·
+    <a href="https://r1aven15.github.io/gruzkraft-mvp/autopark/">Автопарк</a> ·
+    <a href="https://r1aven15.github.io/gruzkraft-mvp/partners/gruzkraft-autopark-offer.html">HTML-версия</a>
+  </p>
+
+  <div class="footer"><span>ГрузКрафт + Автопарк Контроль · партнёрское предложение</span><span>Конфиденциально · 1 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">ГК</div>
+      <div><strong>ГрузКрафт</strong><span>freight exchange</span></div>
+    </div>
+    <div class="meta">Почему это нужно<br>сейчас<br>Красноярск · 2026</div>
+  </header>
+
+  <div class="kicker">Проблема</div>
+  <h2>Перевозчику не хватает не ещё одного сервиса, а связки</h2>
+  <p class="lead">Заявки живут в одном окне, рейсы — в Excel, документы — в почте и папках. Из-за этого теряются деньги, сроки и ответственность. Клиент готов платить за один управляемый процесс, а не за три разрозненных инструмента.</p>
+
+  <div class="grid-3" style="margin-top:4mm">
+    <div class="card"><h3>Заявки отдельно</h3><p>Биржа даёт ставку, но не знает, что происходит с машиной после выбора перевозчика.</p></div>
+    <div class="card"><h3>Учёт отдельно</h3><p>Автопарк считает рейсы и топливо, но не помогает найти загрузку и проверить контрагента.</p></div>
+    <div class="card"><h3>Документы отдельно</h3><p>ЭПД, ТТН, страховка и закрывающие документы догоняют рейс, а не сопровождают его.</p></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>2,7 трлн ₽</strong><span>прогноз рынка автоперевозок РФ, 2026</span></div>
+    <div class="stat stat--orange"><strong>+45%</strong><span>рефрижераторы год к году, август 2026</span></div>
+    <div class="stat stat--green"><strong>121 ₽/км</strong><span>средний тариф на реф, июль 2026</span></div>
+  </div>
+
+  <div class="quote" style="margin-top:2mm">Кто соединит заявку, рейс и документы в один контур — тот и получает повторные сделки, а не разовую продажу подписки.</div>
+
+  <h2 style="margin-top:5mm">Что это значит для партнёра</h2>
+  <div class="grid-2">
+    <div class="card card--orange">
+      <h3>Клиент уже есть</h3>
+      <p>Вы уже продаёте ему ЭЦП, ЭДО, 1С или факторинг. Наш продукт — не новый холодный контакт, а расширение текущего предложения.</p>
+    </div>
+    <div class="card">
+      <h3>Разработка не нужна</h3>
+      <p>Вы продаёте, подключаете и сопровождаете. Продукт, хостинг, доработки и обучение — на нашей стороне.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>ГрузКрафт + Автопарк Контроль · партнёрское предложение</span><span>Конфиденциально · 2 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">ГК</div>
+      <div><strong>ГрузКрафт</strong><span>freight exchange</span></div>
+    </div>
+    <div class="meta">Два продукта<br>в одном портфеле<br>2026</div>
+  </header>
+
+  <div class="kicker">Продукты</div>
+  <h2>Два работающих инструмента, а не две презентации</h2>
+
+  <div class="grid-2">
+    <div class="card card--dark">
+      <h3>«ГрузКрафт» — биржа</h3>
+      <p>Сложные грузы: рефрижератор, изотерм, негабарит, опасные. Фокус — Сибирь и дефицит рефов.</p>
+      <ul>
+        <li>заявка: маршрут, вес, объём, температура;</li>
+        <li>ставки перевозчиков и выбор победителя;</li>
+        <li>взвешенный рейтинг: сроки, качество, документы;</li>
+        <li>профиль, парк, СТС, страховка;</li>
+        <li>путевые листы и демо-ЭПД;</li>
+        <li>мобильный экран водителя.</li>
+      </ul>
+    </div>
+    <div class="card card--orange">
+      <h3>«Автопарк Контроль» — учёт</h3>
+      <p>Операционный контур автопарка. Уже тестируется на реальных рейсах, есть PWA и Android APK.</p>
+      <ul>
+        <li>рейсы: доход, расход, прибыль по каждому;</li>
+        <li>ГСМ, сервис, склад, водители;</li>
+        <li>зарплата, налоги, отчёты;</li>
+        <li>документы: ОСАГО, СТС, КАСКО;</li>
+        <li>ГЛОНАСС и выгрузка в 1С/Excel;</li>
+        <li>мобильная версия для водителя.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:6mm">Демо: откройте и попробуйте</h2>
+  <div class="demo-grid">
+    <a class="demo-card" href="https://r1aven15.github.io/gruzkraft-mvp/demo.html" target="_blank" rel="noopener">
+      <div class="demo-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQMAAABG1lsGAAAABlBMVEULIjn////5PKRRAAADC0lEQVR42u2cW6rcMBBEm8wCvCRv3UvyAgzKWP2URr43XAKBcPQxDLbrxxTdVf2wtB+eQ0CCBAnybyFPsbO//72v9PNqItv9xH2tna/70fua323HL/npAfl/IY0g9+kckr0Fc9r1ptR2GaX28/7Ru3AI5MwhZ0nGHNEApf/uEKTPKc3gEMgnDrU75rwzmGar5mEpUxscAvkdh1pLPaQCqMQmOATyD/WQS+ySwVRx90fQQyBXHEpfFtL56QdfBnLFoTyasqoR09Sm9NnGqgDvFmTlUHXvp6nrzqZi8DXJheKGQyA/OdT5UlRzy0rRVHyEQyBXvsyDjKrm7vIlmVP9W3docAjk5MuUFlOHoxDpVWpG+DKQK18WYqdoamOTRSmjmSojOARy1EO9On2JVRFdCLnEjiR3jpGLdwty9Pba17gGeSRjQus0CwQcAvmpqY0b2+W1a49DGqCyHQKHQD75st5z3SONqTxSw+blokx3cAjkyKG9dFU7fVwjWUSq5gxNDXLhy0q2MuZIRCQZ2RQBincLsqrmKqzVfnlYsuaG3fDCERwCOeeyHA6ywUWVPWnJmpUhtTFCHAK5iEOlWJ3h5ipqaQChh0Auc5nPvYpXokNYH6GkWwzmwyGQky/zTquNpG2Rstyr5ayaDjjCIZCDLyuevZXJM69T7ym70UMgH3KZzZvVLlnyZRg/Iw6BXHBobM9LXWz1OnUbdhTRQyA/clkyR0vUUV6sg9ZCfQjkVxzyglDNamOdOsar6XWAXHMoLHxr83KHxBZsrnnAIZCzt485xtI+2y7JjaCySU19COSCQ5I7rZub+WxuxL4QvgzkE4dS58j0nZhDokgUdSTqQyBX3n7Ycy0br+OudB024t2CrJpaT5ajjy0dvcem+EQRcQjkOpelarb60NDG9yZITDTCIZALTT1tSFtscmWUu0HkMpBfc+iY2NTq/nRp48MhkEsOuSg6xhsxaC3s24P8Vg95pzX08/wlohiN5d2CfPBlPQQdWbGWXFSMXgd1apBP9SG+Ag8SJMh/gPwNtbykoLrgy/gAAAAASUVORK5CYII=" alt="QR"></div>
+      <div>
+        <span class="tag">ГрузКрафт</span>
+        <h3>Демо биржи</h3>
+        <p>Заявка, ставки, выбор перевозчика, рейтинг, экран водителя.</p>
+        <span class="url">r1aven15.github.io/gruzkraft-mvp/demo.html</span>
+      </div>
+    </a>
+    <a class="demo-card" href="https://r1aven15.github.io/gruzkraft-mvp/autopark/" target="_blank" rel="noopener">
+      <div class="demo-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQMAAABG1lsGAAAABlBMVEULIjn////5PKRRAAADB0lEQVR42u2cYWrrQAyExcsBfKRc3UfyAQz7kl1pJa3ltpRCoXz+YRI78ycM0mgkrbRvXruABAkS5E8hD9HreTya3URe7x6tv2379v7p62a/fL3Y/8l3L5B/C/nm0GPwadCnP9u3U/RZO18P+tdOrv70gEMgVw710NL50umjn0Zsev+kTQ4dGq/gEMiSQ4dMqmgai78boQoOgfyEQ0PsaH47w1viEMgv6aE3QYbUtk/NslqX2OghkDWHqrrs5kZdBrLiULo0oYVCbErsLbsC/LcgE4e6+aPVmAmgYQg5m3oGs6wGh0DmXKZ+4vCCPBgpuaKc7mEJPQTyWpcNsWPWkH3q6jqa1YrZyGUgC01t1buq6/l+MGeWbuZnwyGQS22/B3/I/MQRjKZTNITSZuoaDoEs4lDvku1izQ3Vz0k3Dd+RugzkbV1mjden5y0njYlt6jKQFw6d4sW8XtO7llzgB9bx34LMOSoIa+eViHdfVTehh0DWcUgDj4+f+dDZCEEySn2PSHAI5KKp1R9qs7nhysh6HW3ai3AI5E0usyp/UkqMVzPJEYdAfuAPiYTBDjWmzzxU7Z0QOARy5ZBmKy/rTT+b0ThznrmNcAjkhUNmTI8q31sfWwvdNG/LwiGQSy7zDDb9RE9yxiYT28yggVxr++hJp2rMZ4okFPhoapBlLgsuYgu9jrBVpi42HiPIIg7ZVpkvCM3uqy1y6E3pQy4DefGHbIcjOovet19sSOIQyDqX5SlqmdNoc0Fo9mHhEMgil4XC/WnLHRdDSCyXoalBFrW96iERX3ZdTgAx3xE9BLKu7b09H4xpf9HSjVwGsopDEk9q8KxmpxTFbXz6ZSCLOBSmF33kNZ8Y491XOASyqu21BksTQr7NkZfumYUFWeWy5vP3aSXadHY6QIZ+GcjCH4rnoOVtDrlun6GpQd5yKKwF2XmMPsIYMh25DORtHGrNj/P0+VjbwW9pw4P/FuSdHsorrhp9RNazQOAQyLIum16Qt8XEG6824AiHQN76Q5wCDxIkyF9A/gcMU+EhglLLEgAAAABJRU5ErkJggg==" alt="QR"></div>
+      <div>
+        <span class="tag">Автопарк</span>
+        <h3>Демо учёта</h3>
+        <p>Рейсы, ГСМ, документы, отчёты, ГЛОНАСС.</p>
+        <span class="url">r1aven15.github.io/gruzkraft-mvp/autopark/</span>
+      </div>
+    </a>
+  </div>
+  <p class="note">Наведите телефон на QR или нажмите на карточку — откроется рабочее демо.</p>
+
+  <div class="quote" style="margin-top:4mm">Честно: это MVP. Биржа пока без промышленных платежей и ЭПД-оператора; автопарк — без мультитенантного бэкенда. Именно поэтому нужен партнёр для пилота, а не «готовая коробка».</div>
+
+  <h2 style="margin-top:5mm">Кому продавать</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Грузовладельцам</h3><p class="small">Сложные грузы, рефы, негабарит. Нужен проверенный перевозчик и документы.</p></div>
+    <div class="card"><h3>Перевозчикам</h3><p class="small">Нужны загрузка, учёт рейсов, ГСМ и налоги в одном окне.</p></div>
+    <div class="card"><h3>Экспедиторам</h3><p class="small">Нужен контроль нескольких перевозчиков и закрывающие документы.</p></div>
+  </div>
+
+  <div class="footer"><span>ГрузКрафт + Автопарк Контроль · партнёрское предложение</span><span>Конфиденциально · 3 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">ГК</div>
+      <div><strong>ГрузКрафт</strong><span>freight exchange</span></div>
+    </div>
+    <div class="meta">Как продукты<br>работают вместе<br>2026</div>
+  </header>
+
+  <div class="kicker">Связка</div>
+  <h2>Один процесс вместо двух приложений</h2>
+  <p class="lead">Связка не требует слияния кодовых баз. На первом этапе — общий ID компании и ручная передача заявки в рейс. Дальше — API, webhooks и единая авторизация.</p>
+
+  <div class="flow">
+    <div class="flow-step"><b>1. Заявка</b><span>ГрузКрафт: маршрут, груз, температура, документы.</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><b>2. Ставка</b><span>Перевозчик предлагает цену и срок.</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><b>3. Рейс</b><span>Автопарк: машина, водитель, топливо, выход.</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><b>4. Документы</b><span>ЭПД, ТТН, страховка, расходы, деньги.</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><b>5. Рейтинг</b><span>Факт возвращается в ГрузКрафт, рейтинг обновляется.</span></div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><h3>Заказчику</h3><p>Одна сделка и один контроль: от заявки до закрывающих документов.</p></div>
+    <div class="card"><h3>Перевозчику</h3><p>Загрузка и учёт в одном окне, меньше Excel и ручного переноса.</p></div>
+    <div class="card card--orange"><h3>Партнёру</h3><p>Один клиент, два продукта, выше LTV и больше поводов для сопровождения.</p></div>
+  </div>
+
+  <h2 style="margin-top:6mm">Что даёт связка бизнесу</h2>
+  <table class="table">
+    <thead><tr><th>Без связки</th><th>Со связкой</th></tr></thead>
+    <tbody>
+      <tr><td>Заявка в бирже, рейс в Excel</td><td>Заявка создаёт рейс, данные не дублируются</td></tr>
+      <tr><td>Документы догоняют рейс</td><td>Документы и ЭПД идут вместе с рейсом</td></tr>
+      <tr><td>Рейтинг по словам</td><td>Рейтинг по факту: сроки, качество, документы</td></tr>
+      <tr><td>Две подписки, два обучения</td><td>Один контур, один клиент, два продукта</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote" style="margin-top:5mm">Технически: общий ID компании, API/webhooks, экспорт <b>order → trip</b>, единая авторизация и общая карточка контрагента. Исходный код остаётся у автора.</div>
+
+  <h2 style="margin-top:5mm">Минимальный пилот</h2>
+  <div class="grid-3">
+    <div class="card"><h3>1 клиент</h3><p class="small">Один перевозчик, 2–3 реальных рейса. Без массового подключения.</p></div>
+    <div class="card"><h3>Ручная связка</h3><p class="small">Заявка → рейс вручную, чтобы проверить процесс, а не API.</p></div>
+    <div class="card"><h3>Метрики</h3><p class="small">Время на рейс, документы, ошибки, обратная связь водителя.</p></div>
+  </div>
+
+  <div class="footer"><span>ГрузКрафт + Автопарк Контроль · партнёрское предложение</span><span>Конфиденциально · 4 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">ГК</div>
+      <div><strong>ГрузКрафт</strong><span>freight exchange</span></div>
+    </div>
+    <div class="meta">Варианты<br>сотрудничества<br>2026</div>
+  </header>
+
+  <div class="kicker">Модели</div>
+  <h2>Четыре варианта. Можно выбрать один или комбинацию</h2>
+  <p class="lead">Главный принцип: партнёр не покупает «кота в мешке». Сначала пилот на 1–3 клиентах, потом решение о масштабе и деньгах.</p>
+
+  <div class="model-grid">
+    <div class="model model--best">
+      <div class="badge">Рекомендуем</div>
+      <h3>A. Партнёр-реселлер</h3>
+      <p><b>0 ₽ за лицензию на старте.</b> Партнёр продаёт, внедряет и сопровождает. Автор — продукт, разработка, поддержка.</p>
+      <ul>
+        <li>автору — <b>20%</b> с выручки;</li>
+        <li>партнёру — <b>80%</b> и возврат вложений из своей доли;</li>
+        <li>пилот 1–3 клиента, 4–6 недель;</li>
+        <li>без передачи исходного кода.</li>
+      </ul>
+    </div>
+    <div class="model">
+      <div class="badge">Меньше процент</div>
+      <h3>B. Лицензия + процент</h3>
+      <p>Партнёр платит за лицензию/внедрение, автор снижает долю с выручки.</p>
+      <ul>
+        <li>лицензионный платёж — обсуждается;</li>
+        <li>автору — <b>10–15%</b> с выручки;</li>
+        <li>партнёр получает больше маржи;</li>
+        <li>подходит для крупного внедрения.</li>
+      </ul>
+    </div>
+    <div class="model">
+      <div class="badge">Совместный продукт</div>
+      <h3>C. 50/50 на совместные модули</h3>
+      <p>Партнёр финансирует доработки под своих клиентов. Совместно созданные модули — отдельно.</p>
+      <ul>
+        <li>базовая платформа остаётся у автора;</li>
+        <li>совместные модули — 50/50 или по вкладу;</li>
+        <li>общая выручка — по договорённости;</li>
+        <li>подходит для ЭДО, 1С, факторинга.</li>
+      </ul>
+    </div>
+    <div class="model">
+      <div class="badge">Эксклюзив</div>
+      <h3>D. White-label / регион</h3>
+      <p>Партнёр получает бренд, регион или отрасль. Автор — платформу и поддержку.</p>
+      <ul>
+        <li>фиксированная лицензия за период;</li>
+        <li>автору — <b>15–20%</b> с выручки;</li>
+        <li>KPI по клиентам и запуску;</li>
+        <li>срок и территория — в договоре.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quote" style="margin-top:4mm">Почему 20% — это нормально: партнёр оставляет себе 80%, получает два продукта и готовую разработку. Автор получает процент только тогда, когда у партнёра уже есть выручка.</div>
+
+  <h2 style="margin-top:5mm">Как выбрать модель</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Быстрый старт</h3><p class="small">A: 0 ₽ за лицензию, 20% с выручки. Минимум риска для партнёра.</p></div>
+    <div class="card"><h3>Крупное внедрение</h3><p class="small">B: партнёр платит за лицензию, автор снижает долю до 10–15%.</p></div>
+    <div class="card"><h3>Свой продукт</h3><p class="small">C: совместные модули 50/50, базовую платформу оставляем у автора.</p></div>
+  </div>
+
+  <div class="footer"><span>ГрузКрафт + Автопарк Контроль · партнёрское предложение</span><span>Конфиденциально · 5 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <header>
+    <div class="brand">
+      <div class="mark">ГК</div>
+      <div><strong>ГрузКрафт</strong><span>freight exchange</span></div>
+    </div>
+    <div class="meta">Экономика<br>и следующий шаг<br>2026</div>
+  </header>
+
+  <div class="kicker">Экономика</div>
+  <h2>Что это может дать на дистанции</h2>
+  <p class="lead">Пример, не прогноз: средний чек зависит от тарифа, региона и набора модулей. Считаем только регулярную выручку, без разовых внедрений.</p>
+
+  <table class="table">
+    <thead><tr><th>Клиентов</th><th>Средний чек / мес</th><th>Выручка / мес</th><th>Автору 20%</th><th>Партнёру 80%</th></tr></thead>
+    <tbody>
+      <tr><td>50</td><td>4 000 ₽</td><td>200 000 ₽</td><td>40 000 ₽</td><td>160 000 ₽</td></tr>
+      <tr><td>150</td><td>5 000 ₽</td><td>750 000 ₽</td><td>150 000 ₽</td><td>600 000 ₽</td></tr>
+      <tr><td>300</td><td>7 000 ₽</td><td>2 100 000 ₽</td><td>420 000 ₽</td><td>1 680 000 ₽</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Цифры — иллюстрация модели. Не оферта и не гарантия дохода. Реальная экономика считается после пилота.</p>
+
+  <h2 style="margin-top:5mm">Как начать</h2>
+  <div class="steps">
+    <div class="step"><b>01 · 1–2 недели</b><strong>Аудит</strong><span>Созвон, демо, выбор 1–3 клиентов и модели.</span></div>
+    <div class="step"><b>02 · 3–4 недели</b><strong>Пилот</strong><span>Ручная связка, обучение, первые рейсы.</span></div>
+    <div class="step"><b>03 · 2–3 месяца</b><strong>Интеграция</strong><span>API order → trip, ЭПД, 1С, единый ID.</span></div>
+    <div class="step"><b>04 · 6 месяцев</b><strong>Масштаб</strong><span>50–100 клиентов, партнёрская витрина, регионы.</span></div>
+  </div>
+
+  <div class="contact">
+    <div class="card card--dark">
+      <h3>Что нужно от партнёра</h3>
+      <ul>
+        <li>1–3 клиента для пилота;</li>
+        <li>специалист по ЭЦП/ЭДО/1С;</li>
+        <li>продажи и первая линия поддержки;</li>
+        <li>вложения во внедрение и первый маркетинг — объём обсуждаем;</li>
+        <li>решение по модели после пилота.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Что делаю я</h3>
+      <ul>
+        <li>продукт и разработка;</li>
+        <li>хостинг и обновления;</li>
+        <li>обучение и вторая линия поддержки;</li>
+        <li>доработки под пилот;</li>
+        <li>юридическая рамка и NDA.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="signature">
+    <b>Анисимов Владимир Олегович</b><br>
+    «ГрузКрафт» · Красноярск<br>
+    <a href="tel:+79835024566">+7 983 502-45-66</a> · <a href="mailto:vsend15@mail.ru">vsend15@mail.ru</a> · ИНН 246210947174
+  </div>
+
+  <div class="quote" style="margin-top:4mm">Следующий шаг: 30 минут, демо, выбор 1–3 клиентов и модели. Пилот — без лицензионного платежа; после пилота фиксируем процент, договор и план интеграции.</div>
+
+  <div class="footer"><span>ГрузКрафт + Автопарк Контроль · партнёрское предложение</span><span>Конфиденциально · 6 / 6</span></div>
+</section>
+
+</body>
+</html>

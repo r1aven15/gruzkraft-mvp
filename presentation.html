@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГрузКрафт — презентация продукта</title>
+  <meta name="description" content="ГрузКрафт: B2B-биржа грузоперевозок России и ЕАЭС. Рынок, продукт, рейтинг, ЭПД-комплаенс, архитектура и роадмап." />
+  <meta property="og:title" content="ГрузКрафт — презентация продукта" />
+  <meta property="og:description" content="Одна платформа для простых и сложных грузов: реф, негабарит, ADR, ЭТрН и путевые листы." />
+  <meta property="og:image" content="assets/screens/carrier.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/presentation.css" />
+</head>
+<body class="deck-page" data-page="presentation">
+  <header class="deck-header">
+    <a class="logo logo--light" href="demo.html" aria-label="ГрузКрафт — демо-портал">
+      <span class="logo__mark"><i class="fa-solid fa-truck-fast"></i></span>
+      <span>ГрузКрафт<small>product deck</small></span>
+    </a>
+    <div class="deck-header__actions">
+      <span class="deck-live"><span class="dot"></span> DEMO DECK · 2026</span>
+      <a class="btn btn--ghost btn--sm" href="demo.html"><i class="fa-solid fa-grid-2"></i> Все кабинеты</a>
+      <button class="deck-icon-btn" id="deckFullscreen" type="button" aria-label="Полный экран"><i class="fa-solid fa-expand"></i></button>
+    </div>
+    <div class="deck-progress"><span id="deckProgress"></span></div>
+  </header>
+
+  <main class="deck" id="deck">
+    <section class="deck-slide is-active" data-title="Обложка">
+      <div class="deck-slide__inner deck-cover">
+        <div class="deck-cover__copy">
+          <span class="deck-kicker">ПРЕЗЕНТАЦИЯ ПРОДУКТА · 2026</span>
+          <h1 class="deck-title">Груз<span class="accent">Крафт</span></h1>
+          <p class="deck-lead">B2B-биржа грузоперевозок, где сложный груз не теряется в демпинге.</p>
+          <p class="deck-sub">Рефрижераторы, негабарит и ADR — с проверенными документами, взвешенным рейтингом и ответственностью за сделку. Красноярск → Россия → ЕАЭС.</p>
+          <div class="deck-chips">
+            <span><i class="fa-solid fa-snowflake"></i> 8 типов грузов</span>
+            <span><i class="fa-solid fa-map-location-dot"></i> 8 ФО + ЕАЭС</span>
+            <span><i class="fa-solid fa-file-shield"></i> ЭТрН и ЭПЛ</span>
+          </div>
+          <div class="deck-actions">
+            <a class="btn btn--lg" href="demo.html"><i class="fa-solid fa-play"></i> Открыть демо</a>
+            <a class="btn btn--lg btn--ghost" href="index.html"><i class="fa-solid fa-arrow-up-right-from-square"></i> Лендинг</a>
+          </div>
+          <p class="deck-hint"><i class="fa-solid fa-arrow-right"></i> Листайте стрелками или кнопками внизу</p>
+        </div>
+        <div class="deck-cover__visual">
+          <div class="deck-orb deck-orb--one"></div>
+          <div class="deck-orb deck-orb--two"></div>
+          <div class="deck-shot deck-shot--main">
+            <img src="assets/screens/carrier.png" alt="Кабинет перевозчика ГрузКрафт" />
+          </div>
+          <div class="deck-float deck-float--rating">
+            <span class="deck-float__label">Взвешенный рейтинг</span>
+            <strong>4.87 <small>/ 5</small></strong>
+            <span class="deck-float__badge"><i class="fa-solid fa-snowflake"></i> Проверенный рефрижератор</span>
+          </div>
+          <div class="deck-float deck-float--deal">
+            <span class="deck-float__label">Сделка</span>
+            <strong>258 000 ₽</strong>
+            <span><i class="fa-solid fa-circle-check"></i> в работе</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Рынок">
+      <div class="deck-slide__inner">
+        <div class="deck-slide__head">
+          <span class="deck-kicker">01 · РЫНОК</span>
+          <h2>Спрос растёт. Сложные грузы — самый дефицитный сегмент.</h2>
+          <p>В 2026 году ставки выросли на треть, а рефрижераторы — на 45% год к году. Сибирь — узкое место по срокам и технике.</p>
+        </div>
+        <div class="deck-market">
+          <div class="deck-market__stats">
+            <article class="deck-stat"><strong>121 <small>₽/км</small></strong><span>средний тариф на реф, июль 2026</span></article>
+            <article class="deck-stat deck-stat--orange"><strong>+45<small>%</small></strong><span>рефрижераторы год к году, август 2026</span></article>
+            <article class="deck-stat deck-stat--green"><strong>+33<small>%</small></strong><span>средний рост ставок, август 2026</span></article>
+          </div>
+          <div class="deck-market__chart">
+            <div class="deck-chart__head"><strong>Дефицит сложных грузов</strong><span>2,7 трлн ₽ · прогноз рынка 2026</span></div>
+            <div class="deck-bars">
+              <div class="deck-bar"><span>Рефрижераторы</span><div><i style="width:100%"></i></div><b>+45%</b></div>
+              <div class="deck-bar"><span>Ставки РФ</span><div><i style="width:74%"></i></div><b>+33%</b></div>
+              <div class="deck-bar"><span>Заявки 2025</span><div><i style="width:82%"></i></div><b>+37%</b></div>
+              <div class="deck-bar"><span>Негабарит / ADR</span><div><i style="width:60%"></i></div><b>дефицит</b></div>
+            </div>
+            <p class="deck-note">Источники: ATI.SU, «Коммерсантъ», M.A. Research; данные на декабрь 2026. 121 ₽/км — средний тариф на рефрижераторные перевозки, июль 2026.</p>
+          </div>
+        </div>
+        <div class="deck-bottom-line"><i class="fa-solid fa-lightbulb"></i> В тентовой перевозке цена ошибки — простой. В рефе — испорченная партия и репутация. Поэтому здесь нужен не «ещё один тендер», а допуск и документы.</div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Проблема">
+      <div class="deck-slide__inner">
+        <div class="deck-slide__head">
+          <span class="deck-kicker">02 · ПРОБЛЕМА</span>
+          <h2>Рынку не хватает ответственности, а не объявлений</h2>
+          <p>Доски объявлений дают контакт. Общие биржи дают цену. Но сложный груз требует третьего — проверяемого допуска.</p>
+        </div>
+        <div class="deck-compare">
+          <div class="deck-compare__col deck-compare__col--bad">
+            <span class="deck-compare__label"><i class="fa-solid fa-circle-xmark"></i> Сегодня</span>
+            <ul>
+              <li><strong>Демпинг вместо допуска</strong><span>Побеждает самая низкая ставка, а не проверенный реф.</span></li>
+              <li><strong>Нет ответственности за сделку</strong><span>Объявление закрылось — претензию предъявить некому.</span></li>
+              <li><strong>Документы после перевозки</strong><span>ЭТрН, страховка и ЭПЛ догоняют рейс, а не сопровождают его.</span></li>
+            </ul>
+          </div>
+          <div class="deck-compare__arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="deck-compare__col deck-compare__col--good">
+            <span class="deck-compare__label"><i class="fa-solid fa-circle-check"></i> В ГрузКрафте</span>
+            <ul>
+              <li><strong>Рейтинг из трёх факторов</strong><span>Сроки, качество и документы. Отзывы не решают всё.</span></li>
+              <li><strong>Сделка с фиксацией</strong><span>Заявка, ставка, победитель и статус рейса в одном контуре.</span></li>
+              <li><strong>Комплаенс внутри</strong><span>Требования ЭПД, путевые листы и проверка ГосЛог.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="deck-quote">«У нас не доска объявлений. Мы фиксируем ответственность через рейтинг и проверку документов».</div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Продукт">
+      <div class="deck-slide__inner">
+        <div class="deck-slide__head">
+          <span class="deck-kicker">03 · ПРОДУКТ</span>
+          <h2>Четыре экрана — один сценарий сделки</h2>
+          <p>От заявки до закрытия рейса. Все экраны живые и доступны по одной ссылке.</p>
+        </div>
+        <div class="deck-product">
+          <a class="deck-screen" href="dashboard-customer.html">
+            <div class="deck-screen__frame"><img src="assets/screens/customer.png" alt="Кабинет заказчика" /></div>
+            <div class="deck-screen__meta"><strong>Заказчик</strong><span>заявка → ставки → победитель</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+          <a class="deck-screen" href="dashboard-carrier.html">
+            <div class="deck-screen__frame"><img src="assets/screens/carrier.png" alt="Кабинет перевозчика" /></div>
+            <div class="deck-screen__meta"><strong>Перевозчик</strong><span>лента → фильтры → ставка</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+          <a class="deck-screen" href="waybills.html">
+            <div class="deck-screen__frame"><img src="assets/screens/waybills.png" alt="Путевые листы" /></div>
+            <div class="deck-screen__meta"><strong>Путевые листы</strong><span>медосмотр → выпуск → ЭПЛ</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+          <a class="deck-screen deck-screen--mobile" href="driver.html">
+            <div class="deck-screen__frame"><img src="assets/screens/driver.png" alt="Кабинет водителя" /></div>
+            <div class="deck-screen__meta"><strong>Водитель</strong><span>погрузка → в пути → доставлено</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+        </div>
+        <div class="deck-bottom-line"><i class="fa-solid fa-bolt"></i> Всё работает без регистрации: данные лежат в localStorage и переживают перезагрузку страницы.</div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Рейтинг">
+      <div class="deck-slide__inner">
+        <div class="deck-slide__head">
+          <span class="deck-kicker">04 · ДОВЕРИЕ</span>
+          <h2>Рейтинг, который нельзя накрутить отзывами</h2>
+          <p>Пять звёзд легко купить. Мы считаем три проверяемых фактора и показываем, из чего сложилась оценка.</p>
+        </div>
+        <div class="deck-rating">
+          <div class="deck-rating__visual">
+            <div class="deck-donut"><div class="deck-donut__center"><strong>4.87</strong><span>из 5</span></div></div>
+            <div class="deck-rating__badges">
+              <span><i class="fa-solid fa-snowflake"></i> Проверенный рефрижератор</span>
+              <span><i class="fa-solid fa-clock"></i> Без задержек</span>
+              <span><i class="fa-solid fa-file-shield"></i> Документы проверены</span>
+            </div>
+          </div>
+          <div class="deck-rating__factors">
+            <article><span class="deck-factor__num">40%</span><div><strong>Время в пути</strong><p>Соблюдение согласованных сроков и отсутствие просрочек.</p></div><b>4.9</b></article>
+            <article><span class="deck-factor__num deck-factor__num--green">30%</span><div><strong>Качество</strong><p>Оценки заказчиков: состояние груза, связь, аккуратность.</p></div><b>4.8</b></article>
+            <article><span class="deck-factor__num deck-factor__num--blue">30%</span><div><strong>Документы</strong><p>СТС, страховка, ЭПД/ТТН, ЭПЛ и допуск в реестре.</p></div><b>5.0</b></article>
+          </div>
+        </div>
+        <div class="deck-bottom-line"><i class="fa-solid fa-shield-halved"></i> Документы — не галочка в профиле, а 30% рейтинга и условие допуска к сложным грузам.</div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Комплаенс">
+      <div class="deck-slide__inner">
+        <div class="deck-slide__head">
+          <span class="deck-kicker">05 · КОМПЛАЕНС</span>
+          <h2>2026–2027: документы становятся продуктом</h2>
+          <p>ЭТрН уже обязательна с 01.09.2026. Дальше — реестр перевозчиков и электронный путевой лист для отдельных категорий.</p>
+        </div>
+        <div class="deck-compliance">
+          <div class="deck-timeline">
+            <div class="deck-timeline__item is-now"><span>01.09.2026</span><strong>ЭТрН в ГИС ЭПД</strong><p>Транспортная накладная, заказ и заявка — электронно. Бумага только в исключениях Минтранса.</p></div>
+            <div class="deck-timeline__item is-warn"><span>ЭПЛ · алкоголь</span><strong>Отдельный режим</strong><p>Для маркированной продукции ЭПЛ обязателен. Переходный период — до 01.03.2027.</p></div>
+            <div class="deck-timeline__item is-next"><span>01.03.2027</span><strong>Реестр перевозчиков</strong><p>«ГосЛог» становится обязательным. Проверка допуска — до выбора исполнителя.</p></div>
+          </div>
+          <div class="deck-epl">
+            <span class="deck-epl__label">ЭПЛ · 6 титулов</span>
+            <div class="deck-epl__titles">
+              <span><b>Т1</b> рейс</span><span><b>Т2</b> медосмотр</span><span><b>Т3</b> техконтроль</span>
+              <span><b>Т4</b> одометр выезд</span><span><b>Т5</b> одометр возврат</span><span class="is-missing"><b>Т6</b> послерейсовый</span>
+            </div>
+            <p>В демо уже есть Т1–Т5 и блокировка выпуска без медосмотра и техконтроля.</p>
+            <a class="btn btn--ghost btn--sm" href="waybills.html"><i class="fa-solid fa-file-lines"></i> Открыть модуль</a>
+          </div>
+        </div>
+        <div class="deck-bottom-line"><i class="fa-solid fa-triangle-exclamation"></i> Главный миф: «всем с 01.09.2026 нужен только электронный путевой лист». Нет — обязательна ЭТрН; ЭПЛ для большинства остаётся бумажным или электронным по выбору.</div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Архитектура">
+      <div class="deck-slide__inner">
+        <div class="deck-slide__head">
+          <span class="deck-kicker">06 · АРХИТЕКТУРА</span>
+          <h2>MVP на HTML/JS — это скорость. Масштаб — это другой контур.</h2>
+          <p>Сначала проверяем сценарий и спрос. Затем переносим данные и интеграции в серверный контур, не ломая UX.</p>
+        </div>
+        <div class="deck-arch">
+          <div class="deck-arch__stage is-current">
+            <span class="deck-arch__label">Сейчас · MVP</span>
+            <div class="deck-arch__stack">
+              <span><i class="fa-brands fa-html5"></i> HTML / CSS / ES6</span>
+              <span><i class="fa-solid fa-database"></i> localStorage</span>
+              <span><i class="fa-brands fa-github"></i> GitHub Pages</span>
+            </div>
+            <p>Быстрый пилот, демо и проверка UX. Ноль инфраструктуры.</p>
+          </div>
+          <div class="deck-arch__arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="deck-arch__stage">
+            <span class="deck-arch__label">Пилот · 0–3 мес</span>
+            <div class="deck-arch__stack">
+              <span><i class="fa-solid fa-server"></i> Node / Python API</span>
+              <span><i class="fa-solid fa-database"></i> PostgreSQL + Redis</span>
+              <span><i class="fa-solid fa-file-signature"></i> Оператор ИС ЭПД</span>
+            </div>
+            <p>Реальные пользователи, документы, роли и аудит.</p>
+          </div>
+          <div class="deck-arch__arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="deck-arch__stage is-future">
+            <span class="deck-arch__label">Масштаб · 6–12 мес</span>
+            <div class="deck-arch__stack">
+              <span><i class="fa-brands fa-react"></i> React / Vue</span>
+              <span><i class="fa-brands fa-golang"></i> Go / Python</span>
+              <span><i class="fa-solid fa-network-wired"></i> Очереди + webhooks</span>
+            </div>
+            <p>Россия, ЕАЭС, высокая нагрузка и мобильные водители.</p>
+          </div>
+        </div>
+        <div class="deck-verdict">
+          <div><span class="deck-verdict__label">Вердикт</span><strong>HTML/JS тянет MVP и первый пилот, но не весь рынок РФ.</strong></div>
+          <p>Переписывание не «в один день»: сначала API и БД, затем тяжёлые кабинеты на React/Vue, затем мобильный водитель и ЭПД-интеграции.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Роадмап">
+      <div class="deck-slide__inner">
+        <div class="deck-slide__head">
+          <span class="deck-kicker">07 · РОАДМАП</span>
+          <h2>От демо к работающей бирже</h2>
+          <p>Три этапа с понятным результатом на каждом. Без «сразу построим всё».</p>
+        </div>
+        <div class="deck-roadmap">
+          <div class="deck-phase is-done"><span>Сейчас</span><h3>MVP + демо</h3><ul><li>5 живых экранов</li><li>8 типов грузов</li><li>Рейтинг 40/30/30</li><li>Путевые листы Т1–Т5</li></ul><b><i class="fa-solid fa-circle-check"></i> Готово</b></div>
+          <div class="deck-phase"><span>0–3 месяца</span><h3>Пилот</h3><ul><li>Оператор ИС ЭПД</li><li>Реальная auth и БД</li><li>ЭТрН Т1–Т4</li><li>10–20 перевозчиков</li></ul><b>Фокус: сделка</b></div>
+          <div class="deck-phase"><span>3–12 месяцев</span><h3>Масштаб</h3><ul><li>React/Vue + Go/Python</li><li>Мобильный водитель</li><li>Роуминг операторов</li><li>РФ → ЕАЭС</li></ul><b>Фокус: сеть</b></div>
+        </div>
+        <div class="deck-model">
+          <span class="deck-model__label">Монетизация · гипотезы</span>
+          <div><span><i class="fa-solid fa-repeat"></i> Подписка перевозчика</span><span><i class="fa-solid fa-file-circle-check"></i> Плата за документ</span><span><i class="fa-solid fa-shield-halved"></i> Верификация</span><span><i class="fa-solid fa-lock"></i> Эскроу — позже</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck-slide" data-title="Финал">
+      <div class="deck-slide__inner deck-final">
+        <span class="deck-kicker">СПАСИБО</span>
+        <h2>Одна ссылка.<br /><span class="accent">Все кабинеты.</span></h2>
+        <p>Посмотрите сценарий целиком: заявка → ставка → выбор → рейс → путевой лист.</p>
+        <div class="deck-final__actions">
+          <a class="btn btn--lg" href="demo.html"><i class="fa-solid fa-play"></i> Открыть демо-портал</a>
+          <a class="btn btn--lg btn--ghost" href="legal/terms.html"><i class="fa-solid fa-file-contract"></i> Документы</a>
+          <a class="btn btn--lg btn--ghost" href="index.html"><i class="fa-solid fa-arrow-left"></i> Лендинг</a>
+        </div>
+        <div class="deck-final__meta">
+          <span><i class="fa-solid fa-location-dot"></i> Красноярск</span>
+          <span><i class="fa-solid fa-envelope"></i> hello@gruzkraft.ru</span>
+          <span><i class="fa-solid fa-circle-info"></i> © 2026 Анисимов В.О. · MVP-демо</span>
+        </div>
+        <div class="deck-final__grid" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="deck-controls">
+    <button class="deck-nav-btn" id="deckPrev" type="button" aria-label="Предыдущий слайд"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="deck-dots" id="deckDots" aria-label="Слайды"></div>
+    <span class="deck-counter" id="deckCounter">01 / 09</span>
+    <button class="deck-nav-btn" id="deckNext" type="button" aria-label="Следующий слайд"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+
+  <script src="js/presentation.js"></script>
+</body>
+</html>

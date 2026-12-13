@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГрузКрафт — биржа грузоперевозок России и ЕАЭС</title>
+  <meta name="description" content="B2B-биржа грузоперевозок: генеральные, сборные, контейнеры, рефрижераторы, негабарит и ADR. Проверенные перевозчики, взвешенный рейтинг, ответственность за сделку. Россия и ЕАЭС." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="landing">
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="ГрузКрафт — на главную">
+        <span class="logo__mark"><i class="fa-solid fa-truck-fast"></i></span>
+        <span>ГрузКрафт<small>биржа грузоперевозок</small></span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+        <a href="#why">Почему мы</a>
+        <a href="#how">Как это работает</a>
+        <a href="#geo">География</a>
+        <a href="#rating">Рейтинг</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="site-header__actions">
+        <div class="role-switch">
+          <label for="landingRole">Демо</label>
+          <select id="landingRole" data-role-switch aria-label="Переключить демо-роль">
+            <option value="customer">Заказчик</option>
+            <option value="carrier">Перевозчик</option>
+            <option value="driver">Водитель</option>
+          </select>
+        </div>
+        <div id="landingAuthActions"></div>
+        <a class="btn btn--ghost btn-login" href="#auth">Войти</a>
+        <a class="btn" href="#auth"><i class="fa-solid fa-arrow-right-to-bracket"></i> Регистрация</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Меню"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow"><span class="dot"></span> Красноярск · Сибирь · Россия · ЕАЭС</span>
+        <h1>Любой груз — <span class="accent">под контролем</span></h1>
+        <p class="hero__lead">
+          От сборной паллеты и генеральной партии до рефрижератора, контейнера и негабарита.
+          Проверенные конторы, фиксированная ответственность и взвешенный рейтинг —
+          по всей России и в странах ЕАЭС.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--lg" href="#auth"><i class="fa-solid fa-plus"></i> Разместить заявку</a>
+          <a class="btn btn--lg btn--ghost" href="#auth"><i class="fa-solid fa-truck"></i> Я перевозчик</a>
+          <a class="btn btn--lg btn--ghost" href="demo.html"><i class="fa-solid fa-grid-2"></i> Все кабинеты</a>
+        </div>
+        <ul class="hero__points">
+          <li><i class="fa-solid fa-circle-check"></i> Все типы грузов</li>
+          <li><i class="fa-solid fa-circle-check"></i> Проверка ЭПД, ТТН и страховки</li>
+          <li><i class="fa-solid fa-circle-check"></i> Вся Россия и ЕАЭС</li>
+          <li><i class="fa-solid fa-circle-check"></i> Без посредников</li>
+        </ul>
+      </div>
+
+      <aside class="live-board" aria-label="Живая лента заявок">
+        <div class="live-board__head">
+          <h3>Живая лента · демо</h3>
+          <span class="live-dot">онлайн</span>
+        </div>
+        <div class="live-board__list" id="liveBoard">
+          <div class="live-row">
+            <div class="live-row__route">Красноярск → Новосибирск</div>
+            <div class="live-row__meta"><span>Реф</span><span>12 дек</span></div>
+            <div class="live-row__price"><strong>93 500 ₽</strong><span>3 ставки</span></div>
+          </div>
+        </div>
+        <div class="live-board__foot">
+          <span>Средняя ставка по РФ: <b style="color:#fff">114 ₽/км</b></span>
+          <a href="#auth">Смотреть все <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="metrics">
+    <div class="container metrics__grid">
+      <div class="metric">
+        <div class="metric__value">114 <span>₽/км</span></div>
+        <div class="metric__label">средняя ставка по РФ, с волатильностью по сезону</div>
+      </div>
+      <div class="metric">
+        <div class="metric__value">+24%<span class="metric__trend"><i class="fa-solid fa-arrow-trend-up"></i> г/г</span></div>
+        <div class="metric__label">рост спроса на автоперевозки внутри России</div>
+      </div>
+      <div class="metric">
+        <div class="metric__value">8 <span>типов</span></div>
+        <div class="metric__label">от сборных паллет до рефрижераторов, негабарита и ADR</div>
+      </div>
+      <div class="metric">
+        <div class="metric__value">3 200+</div>
+        <div class="metric__label">перевозчиков в целевой сети по РФ и ЕАЭС</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">Почему ГрузКрафт</span>
+        <h2>Одна платформа — для простых и сложных грузов</h2>
+        <p>
+          Сборная паллета, генеральная партия, контейнер, реф или негабарит: единые правила,
+          прозрачная ставка и ответственность. Требования к документам — под тип груза.
+        </p>
+      </div>
+      <div class="feature-grid feature-grid--4">
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--blue"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <h3>Все типы грузов</h3>
+          <p>
+            Генеральные партии, сборные грузы, контейнеры, тенты, рефы, изотермы,
+            негабарит и ADR. Одна биржа вместо десяти чатов и досок объявлений.
+          </p>
+          <div class="feature-card__meta">
+            <span><strong>8</strong> типов грузов</span>
+            <span><strong>FTL · LTL · ADR</strong></span>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Проверенные конторы</h3>
+          <p>
+            ИНН, СТС, страховка груза и ЭПД/ТТН проходят верификацию. Документы влияют
+            на 30% рейтинга — их нельзя «накрутить» отзывами.
+          </p>
+          <div class="feature-card__meta">
+            <span><strong>40 / 30 / 30</strong> формула рейтинга</span>
+            <span><strong>ЭПД</strong> документооборот</span>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--blue"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3>Вся Россия и ЕАЭС</h3>
+          <p>
+            Красноярск — домашний регион. Работаем по всем федеральным округам,
+            в Беларуси, Казахстане и других странах ЕАЭС. Фильтр по региону и коридору.
+          </p>
+          <div class="feature-card__meta">
+            <span><strong>8 ФО</strong> + Красноярск</span>
+            <span><strong>ЕАЭС</strong> экспорт</span>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon feature-card__icon--green"><i class="fa-solid fa-handshake-slash"></i></div>
+          <h3>Без посредников</h3>
+          <p>
+            Заказчик и перевозчик работают напрямую. Платформа фиксирует ставку, сроки
+            и ответственность, а не перепродаёт заявку по цепочке.
+          </p>
+          <div class="feature-card__meta">
+            <span><strong>0%</strong> наценки посредника</span>
+            <span><strong>1</strong> ответственный исполнитель</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light" id="how">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">Процесс</span>
+        <h2>Четыре шага от заявки до выгрузки</h2>
+        <p>Всё в одном окне: заявка, ставки, выбор исполнителя и статус рейса для водителя.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>Заявка с требованиями</h3>
+          <p>Маршрут, тип груза, вес, объём, температурный режим и пакет документов. Валидация не даст опубликовать противоречивые данные.</p>
+        </article>
+        <article class="step">
+          <h3>Ставки перевозчиков</h3>
+          <p>Лента фильтруется по региону и типу груза. Перевозчик видит ориентир и предлагает цену со сроком доставки.</p>
+        </article>
+        <article class="step">
+          <h3>Выбор победителя</h3>
+          <p>Сравните цену, срок, рейтинг и документы. После выбора заявка уходит в работу, остальные ставки скрываются.</p>
+        </article>
+        <article class="step">
+          <h3>Контроль рейса</h3>
+          <p>Водитель отмечает «На погрузке», «В пути», «Доставлено». Заказчик видит статус, а рейтинг обновляется после рейса.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="geo">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">География</span>
+        <h2>Красноярск — домашний регион. Работаем по всей России и ЕАЭС</h2>
+        <p>
+          Сибирь даёт плотность предложения на старте. Дальше — Урал, Москва, юг,
+          Дальний Восток и международные коридоры ЕАЭС. Любой груз, любое направление.
+        </p>
+        <div class="flex wrap gap-1 mt-2">
+          <span class="badge badge--verify">Москва → Санкт-Петербург</span>
+          <span class="badge badge--cold">Новосибирск → Екатеринбург</span>
+          <span class="badge badge--epd">Владивосток → Хабаровск</span>
+          <span class="badge badge--time">Минск → Москва</span>
+        </div>
+      </div>
+      <div class="map-grid">
+        <div class="map-card">
+          <div id="routeMap" aria-label="Демо-маршрут Красноярск — Москва"></div>
+          <div class="map-card__overlay">
+            <span class="map-badge"><i class="fa-solid fa-snowflake"></i> Реф · −18 °C</span>
+            <span class="map-badge"><i class="fa-solid fa-route"></i> 4 230 км · 5–6 дней</span>
+          </div>
+          <div class="map-legend">Демо-маршрут: <b>Красноярск → Москва</b></div>
+        </div>
+        <aside class="route-card">
+          <h3>Магистральный рейс</h3>
+          <p>Замороженная продукция, 21 т, 86 м³. Одна из заявок демо-кабинета.</p>
+          <div class="route-path">
+            <div class="route-stop">
+              <span class="route-stop__dot"></span>
+              <div><div class="route-stop__city">Красноярск</div><div class="route-stop__sub">склад «СибирьАгро», 18 декабря</div></div>
+            </div>
+            <div class="route-stop">
+              <span class="route-stop__dot"></span>
+              <div><div class="route-stop__city">Новосибирск</div><div class="route-stop__sub">техническая стоянка · 790 км</div></div>
+            </div>
+            <div class="route-stop">
+              <span class="route-stop__dot"></span>
+              <div><div class="route-stop__city">Екатеринбург</div><div class="route-stop__sub">смена водителя · 2 200 км</div></div>
+            </div>
+            <div class="route-stop">
+              <span class="route-stop__dot"></span>
+              <div><div class="route-stop__city">Москва</div><div class="route-stop__sub">хладокомбинат · выгрузка 23 декабря</div></div>
+            </div>
+          </div>
+          <div class="route-facts">
+            <div class="route-fact"><span>Ставка</span><strong>258 000 ₽</strong></div>
+            <div class="route-fact"><span>Перевозчик</span><strong>4.87 / 5</strong></div>
+            <div class="route-fact"><span>Документы</span><strong>ЭПД · ТТН</strong></div>
+            <div class="route-fact"><span>Статус</span><strong>В работе</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section formula-band" id="rating">
+    <div class="container formula-grid">
+      <div class="formula-copy">
+        <span class="kicker" style="color:#ff9a63">Рейтинг</span>
+        <h2>Не «5 звёзд», а три проверяемых фактора</h2>
+        <p>
+          Обычные звёзды легко накрутить и почти невозможно проверить. Мы считаем
+          взвешенный рейтинг по данным рейсов и документам. Он одинаково понятен
+          заказчику и перевозчику.
+        </p>
+        <div class="formula-weights">
+          <div class="weight-row">
+            <span class="weight-row__label">40% — Время в пути</span>
+            <span class="weight-row__value">40</span>
+            <div class="weight-bar"><span style="width:40%"></span></div>
+          </div>
+          <div class="weight-row">
+            <span class="weight-row__label">30% — Качество и отзывы</span>
+            <span class="weight-row__value">30</span>
+            <div class="weight-bar"><span style="width:30%"></span></div>
+          </div>
+          <div class="weight-row">
+            <span class="weight-row__label">30% — Документы и верификация</span>
+            <span class="weight-row__value">30</span>
+            <div class="weight-bar"><span style="width:30%"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-card__head">
+          <h3>Пример: ООО «ЕнисейРефТранс»</h3>
+          <span class="badge badge--verify"><i class="fa-solid fa-circle-check"></i> Проверен</span>
+        </div>
+        <div class="score-hero">
+          <div class="score-hero__value">4.87<span> / 5</span></div>
+          <div class="score-hero__meta">
+            <div class="flex items-center gap-1" style="margin-bottom:6px">
+              <span class="badge badge--cold"><i class="fa-solid fa-snowflake"></i> Проверенный рефрижератор</span>
+            </div>
+            <div class="badge badge--time"><i class="fa-solid fa-clock"></i> Без задержек</div>
+          </div>
+        </div>
+        <div class="score-bars">
+          <div class="score-bar"><span>Сроки</span><div class="score-bar__track"><span style="width:98%"></span></div><b>4.9</b></div>
+          <div class="score-bar"><span>Качество</span><div class="score-bar__track"><span style="width:96%"></span></div><b>4.8</b></div>
+          <div class="score-bar"><span>Документы</span><div class="score-bar__track"><span style="width:98%"></span></div><b>4.9</b></div>
+        </div>
+        <p class="small" style="color:#93a8bd;margin-top:16px">
+          0,4 × 4.9 + 0,3 × 4.8 + 0,3 × 4.9 = 4.87. Пересчёт после каждого закрытого рейса.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">Позиционирование</span>
+        <h2>Чем отличаемся от привычных площадок</h2>
+        <p>Не «ещё одна биржа», а специализированный инструмент под сложные грузы и ответственность за сделку.</p>
+      </div>
+      <div class="table-shell">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Критерий</th>
+              <th class="is-us"><span><i class="fa-solid fa-truck-fast"></i> ГрузКрафт</span></th>
+              <th>ATI.SU</th>
+              <th>Avito</th>
+              <th>Cargomart</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Типы грузов</th>
+              <td class="is-us"><i class="fa-solid fa-check"></i> Любые: генеральные, сборные, реф, ADR</td>
+              <td><i class="fa-solid fa-minus"></i> Универсальная биржа</td>
+              <td><i class="fa-solid fa-xmark"></i> Доска объявлений</td>
+              <td><i class="fa-solid fa-minus"></i> FMCG и тент</td>
+            </tr>
+            <tr>
+              <th>Проверка документов</th>
+              <td class="is-us"><i class="fa-solid fa-check"></i> СТС, страховка, ЭПД/ТТН</td>
+              <td><i class="fa-solid fa-minus"></i> Частично</td>
+              <td><i class="fa-solid fa-xmark"></i> Нет</td>
+              <td><i class="fa-solid fa-check"></i> Есть</td>
+            </tr>
+            <tr>
+              <th>Ответственность за сделку</th>
+              <td class="is-us"><i class="fa-solid fa-check"></i> Фиксируем ставку и сроки</td>
+              <td><i class="fa-solid fa-minus"></i> Рынок заказчика</td>
+              <td><i class="fa-solid fa-xmark"></i> Вне сделки</td>
+              <td><i class="fa-solid fa-check"></i> Есть</td>
+            </tr>
+            <tr>
+              <th>Рейтинг</th>
+              <td class="is-us"><i class="fa-solid fa-check"></i> Взвешенный 40/30/30</td>
+              <td><i class="fa-solid fa-minus"></i> Отзывы и статистика</td>
+              <td><i class="fa-solid fa-xmark"></i> Отзывы</td>
+              <td><i class="fa-solid fa-minus"></i> Внутренний</td>
+            </tr>
+            <tr>
+              <th>География и поддержка</th>
+              <td class="is-us"><i class="fa-solid fa-check"></i> Россия + ЕАЭС, локальная поддержка</td>
+              <td><i class="fa-solid fa-check"></i> Россия</td>
+              <td><i class="fa-solid fa-minus"></i> Россия</td>
+              <td><i class="fa-solid fa-minus"></i> Россия / СНГ</td>
+            </tr>
+            <tr>
+              <th>Порог входа для ИП</th>
+              <td class="is-us"><i class="fa-solid fa-check"></i> Низкий, без абонплаты</td>
+              <td><i class="fa-solid fa-minus"></i> Платные тарифы</td>
+              <td><i class="fa-solid fa-check"></i> Низкий</td>
+              <td><i class="fa-solid fa-xmark"></i> Высокий</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compliance">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Регуляторный контур</span>
+          <h2>ЭПД, путевые листы и ГосЛог — без аврала</h2>
+        </div>
+        <p class="section-head__note">Следим за сроками и закладываем документы в продукт заранее. Ниже — статус на декабрь 2026 года.</p>
+      </div>
+      <div class="compliance-strip">
+        <article class="compliance-card compliance-card--now">
+          <span class="compliance-card__date">01.09.2026</span>
+          <strong>ЭТрН обязательна</strong>
+          <p>Транспортная накладная, заказ и заявка — в электронном виде через ГИС ЭПД. Бумага — только в исключениях Минтранса.</p>
+          <span class="compliance-card__state"><i class="fa-solid fa-circle-check"></i> Учтено</span>
+        </article>
+        <article class="compliance-card">
+          <span class="compliance-card__date">ЭПЛ</span>
+          <strong>Бумага или электронно</strong>
+          <p>Для большинства перевозок электронный путевой лист добровольный. Если он сформирован — передаётся в ГИС ЭПД.</p>
+          <span class="compliance-card__state"><i class="fa-solid fa-file-lines"></i> Демо-модуль</span>
+        </article>
+        <article class="compliance-card compliance-card--warn">
+          <span class="compliance-card__date">Маркированный алкоголь</span>
+          <strong>ЭПЛ обязателен</strong>
+          <p>Пиво, сидр, пуаре, медовуха и спиртосодержащая непищевая продукция. Переходный период — до 01.03.2027.</p>
+          <span class="compliance-card__state"><i class="fa-solid fa-triangle-exclamation"></i> Контроль</span>
+        </article>
+        <article class="compliance-card">
+          <span class="compliance-card__date">01.03.2027</span>
+          <strong>Реестр перевозчиков</strong>
+          <p>Регистрация в «ГосЛог» станет обязательной. Заранее собираем реестровые номера и проверяем допуск.</p>
+          <span class="compliance-card__state"><i class="fa-solid fa-clock"></i> Готовимся</span>
+        </article>
+      </div>
+      <div class="flex wrap gap-1 mt-2">
+        <a class="btn" href="waybills.html"><i class="fa-solid fa-file-lines"></i> Посмотреть демо-путевые листы</a>
+        <a class="btn btn--ghost" href="#faq"><i class="fa-solid fa-circle-question"></i> Что это значит на практике</a>
+      </div>
+      <p class="small muted mt-2">Не юридическая консультация. Перед перевозкой сверяйтесь с актуальными нормами и требованиями оператора ИС ЭПД.</p>
+    </div>
+  </section>
+
+  <section class="section section--light" id="faq">
+    <div class="container faq-grid">
+      <div>
+        <span class="kicker">FAQ</span>
+        <h2>Отвечаем прямо</h2>
+        <p class="muted mt-1">Три главных возражения, которые слышим от заказчиков и перевозчиков.</p>
+        <div class="demo-hint mt-3">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>Это MVP-демо: данные хранятся в localStorage браузера. Бэкенд-заготовка — в <code>server.js</code>.</div>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Какие грузы можно перевозить?</summary>
+          <div class="faq-item__body">
+            <strong>Любые.</strong> Генеральные и сборные грузы, контейнеры, тенты, рефрижераторы,
+            изотермы, негабарит и опасные грузы класса ADR. Для каждого типа — свои фильтры,
+            требования к документам и допустимый транспорт.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Чем вы лучше Avito?</summary>
+          <div class="faq-item__body">
+            <strong>У нас не просто доска объявлений.</strong> Мы фиксируем ответственность через рейтинг и проверку
+            документов: ЭПД, ТТН, страховка груза, СТС. Ставка и сроки сохраняются в заявке, а после рейса
+            пересчитывается взвешенный рейтинг. На Avito сделка остаётся вне площадки.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Почему не ATI.SU?</summary>
+          <div class="faq-item__body">
+            <strong>Мы не делим грузы на «сложные» и «простые».</strong> Реф, контейнер или сборная
+            паллета проходят одинаковую проверку исполнителя и документов. ATI — крупная универсальная
+            биржа с «рынком заказчика» и демпингом; нам важнее надёжность исполнителя, чем минимальная
+            цена любой ценой.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Что особенного для Красноярска?</summary>
+          <div class="faq-item__body">
+            <strong>Локальная поддержка.</strong> Знаем особенности сибирских трасс и дефицит рефов в сезон.
+            Помогаем с подбором машины под температурный режим и не бросаем заказчика в высокий сезон.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Как проверяются документы перевозчика?</summary>
+          <div class="faq-item__body">
+            ИНН проверяется по контрольной сумме, СТС и полис — по загруженным сканам, ЭПД/ТТН — по факту
+            закрытия рейса. Верификация даёт бейджи «Проверенный рефрижератор», «Без задержек», «ЭПД/ТТН»
+            и повышает доверие заказчика.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Что с электронными путевыми листами и ЭТрН?</summary>
+          <div class="faq-item__body">
+            <strong>С 01.09.2026 ЭТрН обязательна</strong> для коммерческих автоперевозок; бумажная накладная
+            допустима только в исключениях Минтранса. Путевой лист можно оформлять на бумаге или электронно.
+            Для маркированного алкоголя (пиво, сидр, медовуха) ЭПЛ обязателен, переходный период — до 01.03.2027.
+            С 01.03.2027 заработает реестр перевозчиков «ГосЛог». В демо уже есть модуль путевых листов:
+            медосмотр, техконтроль, выпуск на линию, закрытие рейса и имитация отправки в ГИС ЭПД.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Работаете только по Красноярску?</summary>
+          <div class="faq-item__body">
+            Нет. Красноярск — домашний регион и локальная поддержка, но платформа работает по всей
+            России: все федеральные округа, а также Беларусь, Казахстан и другие страны ЕАЭС.
+            В демо есть маршруты Москва — Санкт-Петербург, Новосибирск — Екатеринбург,
+            Владивосток — Хабаровск и Минск — Москва.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-section" id="auth">
+    <div class="container auth-grid">
+      <div class="auth-copy">
+        <span class="kicker">Подключение</span>
+        <h2>Запустите первый рейс за пару минут</h2>
+        <p>
+          Заказчику — проверенные перевозчики под любой груз и прозрачные ставки. Перевозчику —
+          лента заявок без демпинга и понятный рейтинг. Водителю — мобильный статус рейса.
+        </p>
+        <div class="auth-perks">
+          <div class="auth-perk"><i class="fa-solid fa-circle-check"></i><span>Регистрация по ИНН с проверкой контрольной суммы</span></div>
+          <div class="auth-perk"><i class="fa-solid fa-circle-check"></i><span>Демо-режим: три роли, данные в вашем браузере</span></div>
+          <div class="auth-perk"><i class="fa-solid fa-circle-check"></i><span>Никаких звонков «по цепочке» — только вы и исполнитель</span></div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab is-active" type="button" data-auth-tab="register">Регистрация</button>
+          <button class="auth-tab" type="button" data-auth-tab="login">Вход</button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <div id="authRegister">
+            <div class="role-picker">
+              <label class="role-option">
+                <input type="radio" name="role" value="customer" checked />
+                <span class="role-option__box">
+                  <i class="fa-solid fa-building"></i>
+                  <span><strong>Заказчик</strong><span>контора / грузовладелец</span></span>
+                </span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="carrier" />
+                <span class="role-option__box">
+                  <i class="fa-solid fa-truck"></i>
+                  <span><strong>Исполнитель</strong><span>перевозчик / ИП</span></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="regCompany">Компания или ИП <span class="req">*</span></label>
+                <input class="input" id="regCompany" name="company" type="text" placeholder="ООО «СибирьАгро»" autocomplete="organization" />
+                <span class="form-error"></span>
+              </div>
+              <div class="form-field">
+                <label for="regInn">ИНН <span class="req">*</span></label>
+                <input class="input" id="regInn" name="inn" type="text" inputmode="numeric" data-inn placeholder="10 или 12 цифр, напр. 2463123451" autocomplete="off" />
+                <span class="form-error"></span>
+              </div>
+              <div class="form-field">
+                <label for="regPhone">Телефон <span class="req">*</span></label>
+                <input class="input" id="regPhone" name="phone" type="tel" data-phone placeholder="+7 (391) 000-00-00" autocomplete="tel" />
+                <span class="form-error"></span>
+              </div>
+              <div class="form-field">
+                <label for="regEmail">E-mail <span class="req">*</span></label>
+                <input class="input" id="regEmail" name="email" type="email" placeholder="mail@company.ru" autocomplete="email" />
+                <span class="form-error"></span>
+              </div>
+              <div class="form-field">
+                <label for="regPassword">Пароль <span class="req">*</span></label>
+                <input class="input" id="regPassword" name="password" type="password" placeholder="минимум 6 символов" autocomplete="new-password" />
+                <span class="form-error"></span>
+              </div>
+              <label class="checkbox form-field--full" style="margin-top:2px">
+                <input type="checkbox" id="regAgree" />
+                <span>Принимаю <a href="legal/terms.html">условия сервиса</a>, <a href="legal/privacy.html">политику обработки персональных данных</a> и даю <a href="legal/consent.html">согласие на обработку ПДн</a></span>
+              </label>
+            </div>
+
+            <button class="btn btn--block mt-2" type="submit">
+              <i class="fa-solid fa-user-plus"></i> Создать аккаунт
+            </button>
+
+            <div class="demo-hint">
+              <i class="fa-solid fa-bolt"></i>
+              <div>
+                <b>Демо без регистрации:</b>
+                <div class="flex wrap gap-1 mt-1">
+                  <button class="btn btn--ghost btn--sm" type="button" data-demo-login="customer">Заказчик</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-demo-login="carrier">Перевозчик</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-demo-login="driver">Водитель</button>
+                </div>
+              </div>
+            </div>
+            <p class="form-note">Демо-данные хранятся только в вашем браузере.</p>
+          </div>
+
+          <div id="authLogin" class="hidden">
+            <div class="role-picker">
+              <label class="role-option">
+                <input type="radio" name="loginRole" value="customer" checked />
+                <span class="role-option__box">
+                  <i class="fa-solid fa-building"></i>
+                  <span><strong>Заказчик</strong><span>кабинет закупок</span></span>
+                </span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="loginRole" value="carrier" />
+                <span class="role-option__box">
+                  <i class="fa-solid fa-truck"></i>
+                  <span><strong>Перевозчик</strong><span>лента заявок</span></span>
+                </span>
+              </label>
+            </div>
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="loginEmail">E-mail <span class="req">*</span></label>
+                <input class="input" id="loginEmail" type="email" placeholder="mail@company.ru" autocomplete="email" />
+                <span class="form-error"></span>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="loginPassword">Пароль <span class="req">*</span></label>
+                <input class="input" id="loginPassword" type="password" placeholder="••••••" autocomplete="current-password" />
+                <span class="form-error"></span>
+              </div>
+            </div>
+            <button class="btn btn--block mt-2" type="submit"><i class="fa-solid fa-arrow-right-to-bracket"></i> Войти</button>
+            <p class="form-note">Демо-вход принимает любой корректный e-mail и пароль от 6 символов.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <span class="logo__mark"><i class="fa-solid fa-truck-fast"></i></span>
+            <span>ГрузКрафт<small>биржа грузоперевозок</small></span>
+          </a>
+          <p>
+            B2B-биржа грузоперевозок: генеральные и сборные грузы, контейнеры, рефы,
+            изотермы, негабарит и ADR. Красноярск, вся Россия и ЕАЭС.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Платформа</h4>
+          <ul>
+            <li><a href="dashboard-customer.html">Кабинет заказчика</a></li>
+            <li><a href="dashboard-carrier.html">Кабинет перевозчика</a></li>
+            <li><a href="driver.html">Кабинет водителя</a></li>
+            <li><a href="profile.html">Профиль и рейтинг</a></li>
+            <li><a href="waybills.html">Путевые листы</a></li>
+            <li><a href="demo.html">Демо-портал</a></li>
+            <li><a href="presentation.html">Презентация</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#why">Почему мы</a></li>
+            <li><a href="#compare">Сравнение</a></li>
+            <li><a href="#rating">Методика рейтинга</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> Красноярск, Сибирь</li>
+            <li><a href="tel:+73912000000">+7 (391) 200-00-00</a></li>
+            <li><a href="mailto:hello@gruzkraft.ru">hello@gruzkraft.ru</a></li>
+            <li class="muted">Пн–Пт, 08:00–20:00 (MSK+4)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Анисимов Владимир Олегович, ИНН 246210947174. Все права защищены. MVP-демо.</span>
+        <span class="footer-legal-links">
+          <a href="legal/terms.html">Соглашение</a>
+          <a href="legal/privacy.html">Политика ПДн</a>
+          <a href="legal/consent.html">Согласие</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

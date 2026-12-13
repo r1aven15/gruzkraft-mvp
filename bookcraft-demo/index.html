@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#b4432f">
+<title>Слово — мастерская книги · демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eee7da;
+  --panel:rgba(250,246,238,.78);
+  --paper:#fbf7ee;
+  --paper-2:#f4ecdd;
+  --ink:#211e19;
+  --muted:#7c7263;
+  --faint:#a99e8c;
+  --line:rgba(33,30,25,.12);
+  --line-strong:rgba(33,30,25,.22);
+  --accent:#b4432f;
+  --accent-2:#8f2f20;
+  --accent-soft:rgba(180,67,47,.12);
+  --green:#2f5d50;
+  --gold:#b98a4b;
+  --shadow:0 30px 80px rgba(40,30,20,.16);
+  --ui:'Golos Text',system-ui,-apple-system,sans-serif;
+  --serif:'Literata',Georgia,serif;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --radius:14px;
+}
+body.dark{
+  --bg:#12110f;
+  --panel:rgba(28,26,23,.8);
+  --paper:#1b1916;
+  --paper-2:#211e1a;
+  --ink:#efe7d8;
+  --muted:#a79b88;
+  --faint:#7f7565;
+  --line:rgba(239,231,216,.12);
+  --line-strong:rgba(239,231,216,.22);
+  --accent:#e07a5f;
+  --accent-2:#f09a82;
+  --accent-soft:rgba(224,122,95,.14);
+  --green:#8ab5a6;
+  --gold:#c8a36a;
+  --shadow:0 30px 90px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--ui);
+  background:
+    radial-gradient(1200px 800px at 8% -12%,rgba(180,67,47,.10),transparent 62%),
+    radial-gradient(900px 700px at 96% 108%,rgba(47,93,80,.10),transparent 60%),
+    var(--bg);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  user-select:none;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at center,black,transparent 78%);
+}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{user-select:text}
+button{cursor:pointer}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:20px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{
+  height:100%;
+  display:grid;
+  grid-template-rows:64px minmax(0,1fr);
+  position:relative;
+  z-index:1;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:0 22px;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+  backdrop-filter:blur(20px) saturate(1.1);
+  -webkit-backdrop-filter:blur(20px) saturate(1.1);
+  animation:slideDown .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:200px}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--accent),var(--accent-2));
+  color:#fff;box-shadow:0 8px 20px rgba(180,67,47,.25);
+}
+.brand-mark .icon{width:19px;height:19px;stroke-width:1.5}
+.brand-word{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:.14em;line-height:1}
+.brand-sub{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.top-book{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
+.top-book-title{font-family:var(--display);font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-book-genre{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.save-state{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin-right:6px;white-space:nowrap}
+.save-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,93,80,.12)}
+.save-state.saving .save-dot{background:var(--gold);box-shadow:0 0 0 3px rgba(185,138,75,.14);animation:pulse 1s infinite}
+.icon-btn{
+  width:38px;height:38px;border:1px solid transparent;border-radius:11px;
+  display:grid;place-items:center;background:transparent;color:var(--muted);
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.icon-btn:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--line)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--line)}
+.primary-btn{
+  display:flex;align-items:center;gap:9px;height:38px;padding:0 16px;border:0;border-radius:11px;
+  background:linear-gradient(145deg,var(--accent),var(--accent-2));color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:.02em;
+  box-shadow:0 10px 24px rgba(180,67,47,.22);
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.primary-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(180,67,47,.28);filter:brightness(1.04)}
+.primary-btn:active{transform:translateY(0) scale(.98)}
+.primary-btn .icon{width:16px;height:16px}
+.demo-badge{
+  font-size:9px;font-weight:600;letter-spacing:.16em;color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  background:var(--accent-soft);border-radius:99px;padding:5px 8px;
+}
+.workspace{
+  min-height:0;
+  display:grid;
+  grid-template-columns:284px minmax(0,1fr) 352px;
+}
+.sidebar{
+  min-height:0;
+  display:flex;flex-direction:column;
+  padding:18px 14px 12px;
+  border-right:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 86%,transparent);
+  backdrop-filter:blur(16px);
+  animation:slideRight .75s .08s cubic-bezier(.2,.8,.2,1) both;
+}
+.sidebar-head,.chapters-head{display:flex;align-items:center;justify-content:space-between}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.mini-btn{
+  width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:transparent;
+  display:grid;place-items:center;color:var(--muted);transition:all .2s;
+}
+.mini-btn:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:var(--accent-soft)}
+.mini-btn .icon{width:14px;height:14px}
+.book-list{display:flex;flex-direction:column;gap:6px;margin:10px 0 18px;max-height:188px;overflow:auto;padding-right:2px}
+.book-card{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  padding:8px;border:1px solid transparent;border-radius:10px;background:transparent;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.book-card:hover{background:color-mix(in srgb,var(--paper) 55%,transparent);border-color:var(--line)}
+.book-card.active{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+.book-cover{
+  width:34px;height:46px;border-radius:3px;flex:none;position:relative;
+  background:linear-gradient(145deg,var(--cover,#b4432f),color-mix(in srgb,var(--cover,#b4432f) 58%,#1b1916));
+  box-shadow:0 5px 12px rgba(0,0,0,.16);display:grid;place-items:center;
+  color:rgba(255,255,255,.92);font-family:var(--display);font-size:15px;font-weight:600;
+}
+.book-cover::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.38);border-radius:1px}
+.book-info{min-width:0;flex:1}
+.book-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-meta{font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapters-head{padding-top:2px}
+.chapters-head .label{display:flex;align-items:center;gap:8px}
+.chapters-head .count{font-size:10px;color:var(--faint);border:1px solid var(--line);border-radius:99px;padding:2px 7px}
+.chapter-tools{display:flex;gap:4px}
+.chapter-list{display:flex;flex-direction:column;gap:3px;margin-top:9px;overflow:auto;flex:1;padding-right:2px}
+.chapter-item{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 8px;border-radius:9px;
+  border:1px solid transparent;cursor:pointer;position:relative;
+  transition:background .2s,border-color .2s;
+}
+.chapter-item:hover{background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.chapter-item.active{background:var(--paper);border-color:var(--line);box-shadow:0 5px 16px rgba(40,30,20,.06)}
+.chapter-num{font-family:var(--display);font-size:15px;color:var(--faint);min-width:22px;padding-top:1px}
+.chapter-item.active .chapter-num{color:var(--accent)}
+.chapter-info{min-width:0;flex:1}
+.chapter-name{font-size:12px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapter-meta{font-size:10px;color:var(--faint);margin-top:3px}
+.chapter-actions{display:flex;gap:2px;opacity:0;transition:opacity .2s;position:absolute;right:5px;top:6px;background:var(--paper);border-radius:6px;padding:2px}
+.chapter-item:hover .chapter-actions,.chapter-item.active .chapter-actions{opacity:1}
+.chapter-actions button{width:20px;height:20px;border:0;background:transparent;border-radius:4px;display:grid;place-items:center;color:var(--faint)}
+.chapter-actions button:hover{background:var(--accent-soft);color:var(--accent)}
+.chapter-actions .icon{width:11px;height:11px}
+.sidebar-footer{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--faint)}
+.reset-link{border:0;background:transparent;color:var(--faint);font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.reset-link:hover{color:var(--accent)}
+.editor-pane{
+  min-width:0;overflow:auto;padding:34px 34px 60px;
+  display:flex;justify-content:center;align-items:flex-start;
+  background:
+    radial-gradient(700px 420px at 50% 0%,rgba(255,255,255,.22),transparent 70%),
+    transparent;
+}
+.paper{
+  width:100%;max-width:780px;min-height:calc(100vh - 130px);
+  background:var(--paper);border:1px solid var(--line);border-radius:3px;
+  box-shadow:var(--shadow),0 1px 0 rgba(255,255,255,.55) inset;
+  padding:58px 68px 54px;position:relative;
+  animation:paperIn .8s .14s cubic-bezier(.2,.8,.2,1) both;
+}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold),transparent 78%);opacity:.9}
+.paper-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.chapter-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.chapter-words{font-size:10px;color:var(--faint);letter-spacing:.06em}
+.chapter-title{
+  font-family:var(--display);font-size:42px;line-height:1.06;font-weight:600;letter-spacing:-.01em;
+  margin:0 0 22px;outline:none;user-select:text;caret-color:var(--accent);
+}
+.chapter-title:empty::before{content:"Без названия";color:var(--faint)}
+.format-bar{
+  display:flex;align-items:center;gap:2px;margin:0 0 22px;padding:4px;width:max-content;
+  border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--paper-2) 64%,transparent);
+}
+.format-bar button{
+  width:28px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--muted);
+  display:grid;place-items:center;font-size:12px;transition:all .15s;
+}
+.format-bar button:hover{background:var(--accent-soft);color:var(--accent)}
+.format-bar .sep{width:1px;height:15px;background:var(--line);margin:0 3px}
+.editor{
+  min-height:48vh;outline:none;user-select:text;caret-color:var(--accent);
+  font-family:var(--serif);font-size:18px;line-height:1.82;color:var(--ink);
+}
+.editor:empty::before{content:"Начните писать…";color:var(--faint);font-style:italic}
+.editor p{margin:0 0 1.05em}
+.editor > p:first-of-type::first-letter{
+  float:left;font-family:var(--display);font-size:3.35em;line-height:.76;
+  padding:6px 9px 0 0;color:var(--accent);font-weight:600;
+}
+.editor h2{font-family:var(--display);font-size:29px;line-height:1.15;font-weight:600;margin:1.4em 0 .55em;color:var(--ink)}
+.editor blockquote{
+  margin:1.2em 0;padding:4px 0 4px 18px;border-left:2px solid var(--accent);
+  color:var(--muted);font-style:italic;
+}
+.editor hr{border:0;height:1px;background:var(--line);margin:2em auto;width:38%}
+.editor ul,.editor ol{padding-left:1.3em;margin:0 0 1.1em}
+.editor li{margin:.3em 0}
+.paper-footer{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.paper-footer .dot{width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block;margin:0 7px;vertical-align:middle}
+.ai-pane{
+  min-height:0;display:flex;flex-direction:column;
+  border-left:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);
+  backdrop-filter:blur(18px);
+  animation:slideLeft .75s .12s cubic-bezier(.2,.8,.2,1) both;
+}
+.ai-head{display:flex;align-items:center;gap:11px;padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.ai-orb{
+  width:34px;height:34px;border-radius:50%;flex:none;position:relative;
+  background:radial-gradient(circle at 32% 28%,#fff6e8,var(--gold) 34%,var(--accent) 72%,var(--accent-2));
+  box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 8px 20px rgba(180,67,47,.22);
+  animation:orb 4s ease-in-out infinite;
+}
+.ai-orb::after{content:"";position:absolute;inset:11px;border-radius:50%;border:1px solid rgba(255,255,255,.55)}
+.ai-title{font-family:var(--display);font-size:22px;line-height:1;font-weight:600;margin-top:2px}
+.ai-head .demo-badge{margin-left:auto}
+.ai-close{display:none;margin-left:4px}
+@media (max-width:1040px){.ai-close{display:grid}}
+.ai-actions{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 10px}
+.chip{
+  border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 42%,transparent);
+  color:var(--muted);border-radius:99px;padding:7px 10px;font-size:10px;letter-spacing:.02em;
+  transition:all .2s;
+}
+.chip:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-soft);transform:translateY(-1px)}
+.ai-chat{flex:1;overflow:auto;padding:8px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.ai-msg{display:flex;flex-direction:column;gap:7px;max-width:100%;user-select:text}
+.ai-msg.user{align-items:flex-end}
+.msg-role{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.msg-bubble{
+  padding:11px 13px;border-radius:12px;font-size:12.5px;line-height:1.6;
+  white-space:pre-wrap;word-break:break-word;
+}
+.ai-msg.ai .msg-bubble{background:color-mix(in srgb,var(--paper) 72%,transparent);border:1px solid var(--line);border-left:2px solid var(--accent);border-top-left-radius:3px}
+.ai-msg.user .msg-bubble{background:var(--accent);color:#fff;border-top-right-radius:3px;box-shadow:0 7px 16px rgba(180,67,47,.18)}
+.typing{display:flex;gap:4px;padding:4px 2px}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.45;animation:typing 1.1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+.msg-actions{display:flex;flex-wrap:wrap;gap:6px}
+.msg-actions button{
+  border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:7px;
+  padding:5px 8px;font-size:10px;transition:all .2s;
+}
+.msg-actions button:hover{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.ai-input{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent)}
+.ai-input input{
+  flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--paper);
+  padding:0 12px;font-size:12px;outline:none;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+}
+.ai-input input:focus{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 0 0 3px var(--accent-soft)}
+.ai-input button{
+  width:38px;height:38px;border:0;border-radius:10px;background:linear-gradient(145deg,var(--accent),var(--accent-2));
+  color:#fff;display:grid;place-items:center;box-shadow:0 7px 16px rgba(180,67,47,.2);transition:transform .2s;
+}
+.ai-input button:hover{transform:translateY(-1px)}
+.ai-note{padding:0 18px 14px;font-size:9.5px;line-height:1.5;color:var(--faint)}
+.modal{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;
+  background:rgba(18,17,15,.42);backdrop-filter:blur(9px);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{
+  width:min(620px,100%);max-height:92vh;overflow:auto;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 40px 120px rgba(0,0,0,.35);padding:24px;
+  transform:translateY(10px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.modal.open .modal-card{transform:none}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.modal-title{font-family:var(--display);font-size:30px;line-height:1;font-weight:600;margin:0}
+.modal-sub{font-size:11px;color:var(--muted);margin-top:7px}
+.modal-close{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:transparent;display:grid;place-items:center;color:var(--muted)}
+.modal-close:hover{color:var(--accent);background:var(--accent-soft)}
+.format-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 18px}
+.format-card{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;
+  padding:13px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--paper-2) 46%,transparent);
+  transition:all .2s;
+}
+.format-card:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));transform:translateY(-1px)}
+.format-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.format-icon{width:32px;height:32px;border-radius:8px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.format-name{display:block;font-size:12px;font-weight:600}
+.format-desc{display:block;font-size:10px;color:var(--muted);line-height:1.45;margin-top:3px}
+.scope-row{display:flex;gap:16px;padding:12px 0 4px;border-top:1px solid var(--line);margin-top:4px}
+.radio{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);cursor:pointer}
+.radio input{accent-color:var(--accent)}
+.modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px}
+.ghost-btn{border:1px solid var(--line);background:transparent;border-radius:10px;height:40px;padding:0 16px;font-size:11px;color:var(--muted)}
+.ghost-btn:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:120;
+  background:#1c1a17;color:#f6efe3;border:1px solid rgba(255,255,255,.12);
+  border-radius:99px;padding:10px 16px;font-size:11px;box-shadow:0 16px 40px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:all .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.demo-flag{display:inline-flex;align-items:center;gap:6px}
+.demo-flag .dot{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+body.focus .sidebar,body.focus .ai-pane{display:none}
+body.focus .workspace{grid-template-columns:1fr}
+body.focus .editor-pane{padding:26px 26px 60px}
+body.focus .paper{max-width:820px;min-height:calc(100vh - 120px);box-shadow:0 30px 90px rgba(0,0,0,.22)}
+body.focus .top-book{opacity:.55}
+@media (max-width:1180px){
+  .workspace{grid-template-columns:260px minmax(0,1fr) 320px}
+  .paper{padding:48px 50px}
+  .chapter-title{font-size:36px}
+}
+@media (max-width:1040px){
+  .workspace{grid-template-columns:250px minmax(0,1fr)}
+  .ai-pane{
+    animation:none;
+    position:fixed;right:0;top:64px;bottom:0;width:min(360px,92vw);z-index:50;
+    transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    box-shadow:-20px 0 60px rgba(0,0,0,.18);
+  }
+  body.ai-open .ai-pane{transform:none}
+  #aiToggle{display:grid}
+}
+@media (max-width:760px){
+  .sidebar{animation:none}
+  .topbar{padding:0 12px;gap:10px}
+  .brand{min-width:0}
+  .brand-sub,.top-book-genre,.save-state{display:none}
+  .top-book-title{font-size:18px}
+  .workspace{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;left:0;top:64px;bottom:0;width:min(300px,88vw);z-index:50;
+    transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    box-shadow:20px 0 60px rgba(0,0,0,.18);
+  }
+  body.sidebar-open .sidebar{transform:none}
+  #sidebarToggle{display:grid}
+  .editor-pane{padding:16px 12px 40px}
+  .paper{padding:32px 24px 40px;min-height:calc(100vh - 110px)}
+  .chapter-title{font-size:31px}
+  .editor{font-size:17px;line-height:1.75}
+  .format-grid{grid-template-columns:1fr}
+  .primary-btn span{display:none}
+  .primary-btn{padding:0 12px}
+}
+#aiToggle,#sidebarToggle{display:none}
+@media (max-width:1040px){#aiToggle{display:grid}}
+@media (max-width:760px){
+  #sidebarToggle{display:grid}
+  #focusToggle{display:none}
+  .top-actions .demo-badge{display:none}
+  .top-actions{gap:4px}
+  .brand-word{font-size:21px}
+  .top-book-title{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes paperIn{from{opacity:0;transform:translateY(18px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes orb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-3px);opacity:.9}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 3.8a6.5 6.5 0 0 0-9.2 0l-5.4 5.4a3.4 3.4 0 0 0-1 2.4V18l-1 2 2-1h6.4a3.4 3.4 0 0 0 2.4-1l5.4-5.4a6.5 6.5 0 0 0 0-9.2Z"/><path d="M16.5 7.5 6 18"/><path d="M14 4.5 19.5 10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.2 4.2L17 9l-3.8 1.8L12 15l-1.2-4.2L7 9l3.8-1.8L12 3Z"/><path d="m19 14 .7 2.3L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.7L19 14Z"/><path d="m5 14 .7 2.3L8 17l-2.3.7L5 20l-.7-2.3L2 17l2.3-.7L5 14Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/><path d="m17 10 3 2-3 2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 5.5v16"/><path d="M8 7h8M8 11h6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v5h5"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <button class="icon-btn" id="sidebarToggle" title="Главы"><svg class="icon"><use href="#i-menu"></use></svg></button>
+    <div class="brand">
+      <div class="brand-mark"><svg class="icon"><use href="#i-feather"></use></svg></div>
+      <div>
+        <div class="brand-word">СЛОВО</div>
+        <div class="brand-sub">мастерская книги</div>
+      </div>
+    </div>
+    <div class="top-book">
+      <div class="top-book-title" id="topBookTitle">Тихий Енисей</div>
+      <div class="top-book-genre" id="topBookGenre">роман</div>
+    </div>
+    <div class="top-actions">
+      <span class="save-state" id="saveState"><span class="save-dot"></span><span id="saveText">Сохранено</span></span>
+      <span class="demo-badge">DEMO</span>
+      <button class="icon-btn" id="themeToggle" title="Сменить тему"><svg class="icon"><use href="#i-moon"></use></svg></button>
+      <button class="icon-btn" id="focusToggle" title="Режим фокуса"><svg class="icon"><use href="#i-focus"></use></svg></button>
+      <button class="icon-btn" id="aiToggle" title="Муза"><svg class="icon"><use href="#i-sparkles"></use></svg></button>
+      <button class="primary-btn" id="exportBtn"><svg class="icon"><use href="#i-download"></use></svg><span>Экспорт</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="eyebrow">Библиотека</div>
+        <button class="mini-btn" id="newBook" title="Новая книга"><svg class="icon"><use href="#i-plus"></use></svg></button>
+      </div>
+      <div class="book-list" id="bookList"></div>
+
+      <div class="chapters-head">
+        <div class="label"><span class="eyebrow">Главы</span><span class="count" id="chapterCount">3</span></div>
+        <div class="chapter-tools">
+          <button class="mini-btn" id="splitChapter" title="Разбить текст на главы"><svg class="icon"><use href="#i-split"></use></svg></button>
+          <button class="mini-btn" id="addChapter" title="Новая глава"><svg class="icon"><use href="#i-plus"></use></svg></button>
+        </div>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+
+      <div class="sidebar-footer">
+        <span class="demo-flag"><span class="dot"></span>Демо-версия</span>
+        <button class="reset-link" id="resetDemo">Сбросить</button>
+      </div>
+    </aside>
+
+    <section class="editor-pane" id="editorPane">
+      <article class="paper">
+        <div class="paper-top">
+          <span class="chapter-kicker" id="chapterKicker">Глава 1</span>
+          <span class="chapter-words" id="chapterWords">0 слов</span>
+        </div>
+        <h1 class="chapter-title" id="chapterTitle" contenteditable="true" spellcheck="false">Лёд встаёт</h1>
+        <div class="format-bar" id="formatBar">
+          <button data-cmd="bold" title="Жирный"><b>B</b></button>
+          <button data-cmd="italic" title="Курсив"><i>I</i></button>
+          <span class="sep"></span>
+          <button data-cmd="formatBlock" data-value="h2" title="Подзаголовок">H2</button>
+          <button data-cmd="formatBlock" data-value="blockquote" title="Цитата">“”</button>
+          <button data-cmd="insertHorizontalRule" title="Разделитель">—</button>
+        </div>
+        <div class="editor" id="editor" contenteditable="true" spellcheck="true"></div>
+        <div class="paper-footer">
+          <span>Слово <span class="dot"></span> демо-версия</span>
+          <span id="totalWords">0 слов в книге</span>
+        </div>
+      </article>
+    </section>
+
+    <aside class="ai-pane" id="aiPane">
+      <div class="ai-head">
+        <div class="ai-orb"></div>
+        <div>
+          <div class="eyebrow">Муза</div>
+          <div class="ai-title">AI-редактор</div>
+        </div>
+        <span class="demo-badge">DEMO</span>
+        <button class="icon-btn ai-close" id="aiClose" title="Закрыть"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="ai-actions" id="aiActions">
+        <button class="chip" data-action="continue">Продолжить</button>
+        <button class="chip" data-action="rewrite">Переписать</button>
+        <button class="chip" data-action="shorten">Сократить</button>
+        <button class="chip" data-action="plan">План главы</button>
+        <button class="chip" data-action="critique">Разбор</button>
+      </div>
+      <div class="ai-chat" id="aiChat"></div>
+      <form class="ai-input" id="aiForm">
+        <input id="aiInput" placeholder="Спросите о главе…" autocomplete="off">
+        <button type="submit" title="Отправить"><svg class="icon"><use href="#i-send"></use></svg></button>
+      </form>
+      <div class="ai-note">Демо-ответы. В рабочей версии здесь будет GPT или Claude по вашему API-ключу. Текст не меняется без вашего согласия.</div>
+    </aside>
+  </main>
+</div>
+
+<div class="modal" id="exportModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-head">
+      <div>
+        <h2 class="modal-title" id="exportTitle">Экспорт книги</h2>
+        <div class="modal-sub" id="exportSummary">Тихий Енисей • 3 главы • 0 слов</div>
+      </div>
+      <button class="modal-close" id="closeExport" title="Закрыть"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+
+    <div class="format-grid" id="formatGrid">
+      <button class="format-card active" data-format="md">
+        <span class="format-icon"><svg class="icon"><use href="#i-file"></use></svg></span>
+        <span><span class="format-name">Markdown</span><span class="format-desc">Для Obsidian, Notion и GitHub. Заголовки глав сохраняются.</span></span>
+      </button>
+      <button class="format-card" data-format="txt">
+        <span class="format-icon"><svg class="icon"><use href="#i-file"></use></svg></span>
+        <span><span class="format-name">TXT</span><span class="format-desc">Чистый текст без разметки. Откроется в любом редакторе.</span></span>
+      </button>
+      <button class="format-card" data-format="pdf">
+        <span class="format-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+        <span><span class="format-name">PDF</span><span class="format-desc">Вёрстка A5, кириллица, титульная страница. Через печать.</span></span>
+      </button>
+      <button class="format-card" data-format="fb2">
+        <span class="format-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+        <span><span class="format-name">FB2</span><span class="format-desc">Для электронных книг и читалок. Главы и автор.</span></span>
+      </button>
+    </div>
+
+    <div class="scope-row">
+      <label class="radio"><input type="radio" name="scope" value="whole" checked> Вся книга</label>
+      <label class="radio"><input type="radio" name="scope" value="chapter"> Текущая глава</label>
+    </div>
+
+    <div class="modal-actions">
+      <button class="ghost-btn" id="cancelExport">Отмена</button>
+      <button class="primary-btn" id="downloadBtn"><svg class="icon"><use href="#i-download"></use></svg><span>Скачать</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'slovo-demo-v1';
+const seed = {
+  version: 1,
+  theme: 'light',
+  activeBookId: 'b1',
+  activeChapterId: 'c1',
+  books: [
+    {
+      id: 'b1',
+      title: 'Тихий Енисей',
+      author: 'А. Волков',
+      genre: 'роман',
+      cover: '#b4432f',
+      chapters: [
+        {
+          id: 'c1',
+          title: 'Лёд встаёт',
+          content: `<p>Первый лёд на Енисее встаёт не сразу. Сначала у берега появляется тонкая плёнка, похожая на остывшее молоко. Потом она ломается, уходит вниз по течению и возвращается уже другим льдом — тяжёлым, с чёрными трещинами.</p><p>Анна смотрела на реку из окна мастерской и думала, что человек устроен так же. Сначала трещина, потом трещина шире, а потом ты стоишь на другом берегу и не помнишь, как перешёл.</p><p>В тот день ей позвонили из издательства. Голос был вежливый, но слишком быстрый, будто говоривший боялся, что она повесит трубку.</p>`
+        },
+        {
+          id: 'c2',
+          title: 'Дом на Стрелке',
+          content: `<p>Дом на Стрелке стоял там, где Кача впадала в Енисей. Отец купил его в год, когда река впервые замерзла раньше срока, и с тех пор считал это добрым знаком.</p><p>— Ты опоздала на сорок минут, — сказал он, не оборачиваясь.</p><p>— Я не опоздала. Я просто шла медленно.</p><p>Он поставил чайник и достал две чашки. Одну — с трещиной на боку, которую Анна помнила с детства. Вторая была новая, белая, без единого изъяна.</p><p>— Ты будешь пить из новой, — сказал отец. — Гостям — новая.</p><p>Анна взяла чашку с трещиной. Он ничего не сказал, но в комнате стало тише.</p>`
+        },
+        {
+          id: 'c3',
+          title: 'Ночь на Енисее',
+          content: `<p>Ночью город становится тише, но река — громче. Она говорит на языке, который не нужно переводить: трется о бетон, уносит льдины, дышит.</p><p>Анна вышла на набережную без куртки. Холод был честнее всех разговоров за день. Он не спрашивал, почему она уехала и почему вернулась. Он просто был.</p><p>В кармане завибрировал телефон. Сообщение от редактора: «Мы готовы обсудить продолжение. Когда вам удобно?»</p><p>Она посмотрела на реку и впервые за долгое время не стала отвечать сразу.</p>`
+        }
+      ]
+    },
+    {
+      id: 'b2',
+      title: 'Письма к отцу',
+      author: 'А. Волков',
+      genre: 'повесть',
+      cover: '#2f5d50',
+      chapters: [
+        {
+          id: 'c4',
+          title: 'Первое письмо',
+          content: `<p>Отец писал коротко, как телеграммы. «Здоров. Работаю. Не волнуйся». Я читала эти три слова и слышала больше, чем в иных романах.</p><p>Мы не умели говорить. Зато умели отправлять письма — по одному в месяц, с одинаковым обратным адресом и разными марками.</p>`
+        }
+      ]
+    },
+    {
+      id: 'b3',
+      title: 'Заметки о Сибири',
+      author: 'А. Волков',
+      genre: 'эссе',
+      cover: '#b98a4b',
+      chapters: [
+        {
+          id: 'c5',
+          title: 'Дорога на восток',
+          content: `<p>Сибирь не начинается за Уралом. Она начинается в тот момент, когда ты перестаёшь торопиться.</p><p>Здесь расстояния измеряют не километрами, а днями. Здесь чай пьют долго, потому что дорога всё равно не станет короче.</p>`
+        }
+      ]
+    }
+  ]
+};
+
+const aiResponses = {
+  continue: `Лёд трещал всю ночь, и к утру река стала похожа на старую карту: белые разломы, тёмные провалы, тонкие линии, которые никто не подписал. Анна стояла у окна и думала, что именно так и выглядит начало новой главы — ещё ничего не случилось, но всё уже сдвинулось с места.`,
+  rewrite: `Первый лёд на Енисее не встаёт — он примеряется. Сначала у берега дрожит тонкая плёнка, похожая на остывшее молоко. Потом её ломает течение, уносит вниз и возвращает уже другим льдом: тяжёлым, с чёрными трещинами, будто река училась держать собственный вес.`,
+  shorten: `Лёд на Енисее встаёт не сразу. Сначала тонкая плёнка у берега, потом трещины, потом другой берег — и ты уже не помнишь, как перешёл.`,
+  plan: `1. Анна возвращается в мастерскую после звонка из издательства.\n2. Река и лёд как параллельный сюжет: внешнее спокойствие и внутренний разлом.\n3. Разговор с отцом, который не задаёт прямых вопросов.\n4. Анна понимает, что книга — не про город, а про возвращение.\n5. Финальный образ: ночь, набережная, неотправленное сообщение.`,
+  critique: `Сильные места:\n— образ льда работает как сквозная метафора;\n— диалог отца и Анны сдержанный, без лишних объяснений;\n— есть хороший ритм коротких абзацев.\n\nЧто можно усилить:\n— добавить один конкретный звук или запах в начало, чтобы место стало физическим;\n— в разговоре с отцом дать ему одну фразу, которая противоречит его жесту;\n— не объяснять трещину напрямую, оставить читателю.\n\nВердикт: глава держится. Нужна одна сцена, где героиня действует, а не только наблюдает.`,
+  chat: `В демо я отвечаю заготовками, но принцип будет таким же: я читаю текущую главу, краткое описание книги и ваши заметки, а затем предлагаю вариант. Вы решаете — вставить, заменить или оставить как есть.\n\nВ рабочей версии сюда можно подключить GPT или Claude: они будут работать с вашим API-ключом, а текст книги останется на компьютере.`
+};
+
+let state = loadState();
+let messages = [];
+let selectedFormat = 'md';
+let saveTimer = null;
+let toastTimer = null;
+
+const $ = (sel) => document.querySelector(sel);
+const editor = $('#editor');
+const chapterTitle = $('#chapterTitle');
+const bookList = $('#bookList');
+const chapterList = $('#chapterList');
+const aiChat = $('#aiChat');
+const aiForm = $('#aiForm');
+const aiInput = $('#aiInput');
+const exportModal = $('#exportModal');
+
+function clone(value){ return JSON.parse(JSON.stringify(value)); }
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.version === 1 && Array.isArray(parsed.books) && parsed.books.length){
+        return parsed;
+      }
+    }
+  }catch(e){}
+  return clone(seed);
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function getBook(){ return state.books.find(b => b.id === state.activeBookId) || state.books[0]; }
+function getChapter(){
+  const book = getBook();
+  return book.chapters.find(c => c.id === state.activeChapterId) || book.chapters[0];
+}
+function countWords(text){
+  const value = String(text || '').trim();
+  return value ? value.split(/\s+/).filter(Boolean).length : 0;
+}
+function chapterText(html){
+  const div = document.createElement('div');
+  div.innerHTML = html || '';
+  return div.innerText.trim();
+}
+function totalWords(book){
+  return book.chapters.reduce((sum, ch) => sum + countWords(chapterText(ch.content)), 0);
+}
+function initials(title){
+  const stop = new Set(['к','о','в','на','и','с','по','из','от','до','для','the','of','and']);
+  const words = title.split(/\s+/).filter(w => w.length > 1 && !stop.has(w.toLowerCase()));
+  return (words.length ? words : title.split(/\s+/).filter(Boolean)).slice(0,2).map(w => w[0].toUpperCase()).join('');
+}
+function escapeHTML(text){
+  return String(text)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'",'&#39;');
+}
+function escapeXML(text){
+  return escapeHTML(text);
+}
+function showToast(message){
+  const toast = $('#toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+function setSaveState(mode){
+  const el = $('#saveState');
+  const text = $('#saveText');
+  if(mode === 'saving'){
+    el.classList.add('saving');
+    text.textContent = 'Сохранение…';
+  }else{
+    el.classList.remove('saving');
+    text.textContent = 'Сохранено';
+  }
+}
+function scheduleSave(){
+  setSaveState('saving');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveState();
+    setSaveState('saved');
+  }, 420);
+}
+function applyTheme(){
+  document.body.classList.toggle('dark', state.theme === 'dark');
+  const icon = $('#themeToggle use');
+  icon.setAttribute('href', state.theme === 'dark' ? '#i-sun' : '#i-moon');
+}
+function renderBooks(){
+  const active = getBook();
+  bookList.innerHTML = state.books.map(book => `
+    <button class="book-card ${book.id === active.id ? 'active' : ''}" data-book="${book.id}">
+      <span class="book-cover" style="--cover:${book.cover}">${escapeHTML(initials(book.title))}</span>
+      <span class="book-info">
+        <span class="book-name">${escapeHTML(book.title)}</span>
+        <span class="book-meta">${escapeHTML(book.genre)} · ${totalWords(book).toLocaleString('ru-RU')} слов</span>
+      </span>
+    </button>
+  `).join('');
+}
+function renderChapters(){
+  const book = getBook();
+  const active = getChapter();
+  $('#chapterCount').textContent = book.chapters.length;
+  chapterList.innerHTML = book.chapters.map((chapter, index) => `
+    <div class="chapter-item ${chapter.id === active.id ? 'active' : ''}" data-chapter="${chapter.id}">
+      <span class="chapter-num">${String(index + 1).padStart(2,'0')}</span>
+      <span class="chapter-info">
+        <span class="chapter-name">${escapeHTML(chapter.title || 'Без названия')}</span>
+        <span class="chapter-meta">${countWords(chapterText(chapter.content)).toLocaleString('ru-RU')} слов</span>
+      </span>
+      <span class="chapter-actions">
+        <button data-act="up" title="Выше"><svg class="icon"><use href="#i-up"></use></svg></button>
+        <button data-act="down" title="Ниже"><svg class="icon"><use href="#i-down"></use></svg></button>
+        <button data-act="delete" title="Удалить"><svg class="icon"><use href="#i-trash"></use></svg></button>
+      </span>
+    </div>
+  `).join('');
+}
+function updateTopMeta(){
+  const book = getBook();
+  $('#topBookTitle').textContent = book.title;
+  $('#topBookGenre').textContent = book.genre;
+  $('#totalWords').textContent = `${totalWords(book).toLocaleString('ru-RU')} слов в книге`;
+}
+function updateWordCount(){
+  const words = countWords(editor.innerText);
+  $('#chapterWords').textContent = `${words.toLocaleString('ru-RU')} слов`;
+  updateTopMeta();
+}
+function loadChapter(){
+  const book = getBook();
+  const chapter = getChapter();
+  state.activeBookId = book.id;
+  state.activeChapterId = chapter.id;
+  chapterTitle.textContent = chapter.title || 'Без названия';
+  editor.innerHTML = chapter.content || '<p></p>';
+  const index = book.chapters.findIndex(c => c.id === chapter.id);
+  $('#chapterKicker').textContent = `Глава ${index + 1}`;
+  updateWordCount();
+  renderChapters();
+  renderBooks();
+}
+function persistCurrent(){
+  const chapter = getChapter();
+  chapter.title = (chapterTitle.textContent || '').trim() || 'Без названия';
+  chapter.content = editor.innerHTML;
+}
+function selectBook(bookId){
+  persistCurrent();
+  state.activeBookId = bookId;
+  const book = getBook();
+  state.activeChapterId = book.chapters[0].id;
+  saveState();
+  loadChapter();
+}
+function selectChapter(chapterId){
+  persistCurrent();
+  state.activeChapterId = chapterId;
+  saveState();
+  loadChapter();
+  if(window.innerWidth <= 760) document.body.classList.remove('sidebar-open');
+}
+function addChapter(){
+  persistCurrent();
+  const book = getBook();
+  const id = 'c' + Date.now();
+  book.chapters.push({ id, title: 'Новая глава', content: '<p></p>' });
+  state.activeChapterId = id;
+  saveState();
+  loadChapter();
+  chapterTitle.focus();
+  document.execCommand('selectAll', false, null);
+  showToast('Глава добавлена');
+}
+function deleteChapter(chapterId){
+  const book = getBook();
+  if(book.chapters.length <= 1){ showToast('В книге должна остаться хотя бы одна глава'); return; }
+  const chapter = book.chapters.find(c => c.id === chapterId);
+  if(!chapter) return;
+  if(!confirm(`Удалить главу «${chapter.title}»?`)) return;
+  book.chapters = book.chapters.filter(c => c.id !== chapterId);
+  if(state.activeChapterId === chapterId) state.activeChapterId = book.chapters[0].id;
+  saveState();
+  loadChapter();
+  showToast('Глава удалена');
+}
+function moveChapter(chapterId, direction){
+  const book = getBook();
+  const index = book.chapters.findIndex(c => c.id === chapterId);
+  const next = index + direction;
+  if(index < 0 || next < 0 || next >= book.chapters.length) return;
+  const [item] = book.chapters.splice(index, 1);
+  book.chapters.splice(next, 0, item);
+  saveState();
+  loadChapter();
+}
+function splitChapter(){
+  persistCurrent();
+  const chapter = getChapter();
+  const text = chapterText(chapter.content);
+  const parts = text.split(/\n(?=Глава\s+\d+)/i).map(p => p.trim()).filter(Boolean);
+  if(parts.length < 2){ showToast('Не нашёл заголовков «Глава 1», «Глава 2»…'); return; }
+  const book = getBook();
+  const index = book.chapters.findIndex(c => c.id === chapter.id);
+  const newChapters = parts.map((part, i) => {
+    const lines = part.split(/\n+/).filter(Boolean);
+    const title = lines[0].replace(/^Глава\s+\d+[.:]?\s*/i, '').trim() || `Глава ${i + 1}`;
+    const body = lines.slice(1).map(line => `<p>${escapeHTML(line)}</p>`).join('') || '<p></p>';
+    return { id: 'c' + Date.now() + i, title, content: body };
+  });
+  book.chapters.splice(index, 1, ...newChapters);
+  state.activeChapterId = newChapters[0].id;
+  saveState();
+  loadChapter();
+  showToast(`Разбито на ${newChapters.length} главы`);
+}
+function addBook(){
+  const title = prompt('Название новой книги', 'Новая книга');
+  if(!title) return;
+  persistCurrent();
+  const id = 'b' + Date.now();
+  const book = {
+    id,
+    title: title.trim() || 'Новая книга',
+    author: 'Автор',
+    genre: 'роман',
+    cover: ['#b4432f','#2f5d50','#b98a4b','#5b4b8a','#7a3e48'][state.books.length % 5],
+    chapters: [{ id: 'c' + Date.now(), title: 'Глава 1', content: '<p></p>' }]
+  };
+  state.books.push(book);
+  state.activeBookId = book.id;
+  state.activeChapterId = book.chapters[0].id;
+  saveState();
+  loadChapter();
+  showToast('Книга создана');
+}
+function resetDemo(){
+  if(!confirm('Сбросить демо к исходным данным?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = clone(seed);
+  messages = [];
+  saveState();
+  applyTheme();
+  loadChapter();
+  renderAIMessages();
+  showToast('Демо сброшено');
+}
+function renderAIMessages(){
+  aiChat.innerHTML = messages.map(msg => {
+    if(msg.role === 'user'){
+      return `<div class="ai-msg user" data-msg-id="${msg.id}">
+        <div class="msg-role">Вы</div>
+        <div class="msg-bubble">${escapeHTML(msg.text)}</div>
+      </div>`;
+    }
+    const typing = msg.typing && !msg.text ? `<div class="typing"><span></span><span></span><span></span></div>` : '';
+    const actions = (!msg.typing && msg.actions && msg.actions.length)
+      ? `<div class="msg-actions">${msg.actions.map(action => {
+          const labels = { insert: 'Вставить в текст', replace: 'Заменить абзац', plan: 'Вставить план' };
+          return `<button data-msg-action="${action}" data-msg-id="${msg.id}">${labels[action] || action}</button>`;
+        }).join('')}</div>`
+      : '';
+    return `<div class="ai-msg ai" data-msg-id="${msg.id}">
+      <div class="msg-role">Муза</div>
+      <div class="msg-bubble">${msg.text ? escapeHTML(msg.text) : typing}</div>
+      ${actions}
+    </div>`;
+  }).join('');
+  aiChat.scrollTop = aiChat.scrollHeight;
+}
+function addUserMessage(text){
+  messages.push({ id: 'm' + Date.now() + Math.random(), role: 'user', text });
+  renderAIMessages();
+}
+function streamAIMessage(text, actions){
+  const id = 'm' + Date.now() + Math.random();
+  const message = { id, role: 'ai', text: '', actions: actions || [], typing: true };
+  messages.push(message);
+  renderAIMessages();
+  const words = text.split(/(\s+)/);
+  let index = 0;
+  setTimeout(() => {
+    const timer = setInterval(() => {
+      if(index >= words.length){
+        clearInterval(timer);
+        message.typing = false;
+        message.text = text;
+        renderAIMessages();
+        return;
+      }
+      message.text += words[index++];
+      const bubble = document.querySelector(`[data-msg-id="${id}"] .msg-bubble`);
+      if(bubble) bubble.textContent = message.text;
+      aiChat.scrollTop = aiChat.scrollHeight;
+    }, 18);
+  }, 420);
+}
+function runAction(action){
+  const labels = {
+    continue: 'Продолжи текущую главу',
+    rewrite: 'Перепиши последний абзац',
+    shorten: 'Сократи последний абзац',
+    plan: 'Составь план главы',
+    critique: 'Разбери главу'
+  };
+  addUserMessage(labels[action] || action);
+  const actionsMap = {
+    continue: ['insert'],
+    rewrite: ['replace'],
+    shorten: ['replace'],
+    plan: ['plan'],
+    critique: []
+  };
+  setTimeout(() => streamAIMessage(aiResponses[action] || aiResponses.chat, actionsMap[action] || []), 360);
+}
+function textToParagraphs(text){
+  return text.split(/\n{2,}/).map(part => `<p>${escapeHTML(part).replace(/\n/g,'<br>')}</p>`).join('');
+}
+function insertText(text){
+  if(!text) return;
+  editor.insertAdjacentHTML('beforeend', textToParagraphs(text));
+  persistCurrent();
+  updateWordCount();
+  scheduleSave();
+  showToast('Вставлено в текст');
+}
+function replaceLastParagraph(text){
+  if(!text) return;
+  const paragraphs = text.split(/\n{2,}/);
+  const last = editor.querySelector('p:last-of-type');
+  if(last){
+    last.innerHTML = escapeHTML(paragraphs[0]).replace(/\n/g,'<br>');
+  }else{
+    editor.insertAdjacentHTML('beforeend', textToParagraphs(paragraphs[0]));
+  }
+  if(paragraphs.length > 1){
+    editor.insertAdjacentHTML('beforeend', textToParagraphs(paragraphs.slice(1).join('\n\n')));
+  }
+  persistCurrent();
+  updateWordCount();
+  scheduleSave();
+  showToast('Абзац заменён');
+}
+function insertPlan(text){
+  const items = text.split(/\n+/).map(line => line.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean);
+  const list = `<ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
+  editor.insertAdjacentHTML('beforeend', list);
+  persistCurrent();
+  updateWordCount();
+  scheduleSave();
+  showToast('План вставлен');
+}
+function handleMessageAction(action, messageId){
+  const message = messages.find(m => m.id === messageId);
+  if(!message) return;
+  if(action === 'insert') insertText(message.text);
+  if(action === 'replace') replaceLastParagraph(message.text);
+  if(action === 'plan') insertPlan(message.text);
+}
+function handleChat(text){
+  const value = text.trim();
+  if(!value) return;
+  addUserMessage(value);
+  const lower = value.toLowerCase();
+  let response = aiResponses.chat;
+  if(lower.includes('план')) response = aiResponses.plan;
+  else if(lower.includes('сократ')) response = aiResponses.shorten;
+  else if(lower.includes('перепис')) response = aiResponses.rewrite;
+  else if(lower.includes('продолж')) response = aiResponses.continue;
+  setTimeout(() => streamAIMessage(response, lower.includes('план') ? ['plan'] : []), 420);
+}
+function buildMarkdown(book, chapters){
+  const header = `---\ntitle: ${book.title}\nauthor: ${book.author}\n---\n\n# ${book.title}\n\n*${book.author}*\n\n`;
+  return header + chapters.map(ch => `## ${ch.title}\n\n${chapterText(ch.content)}\n`).join('\n');
+}
+function buildTxt(book, chapters){
+  return `\uFEFF${book.title}\n${book.author}\n\n` + chapters.map(ch => `${ch.title}\n\n${chapterText(ch.content)}`).join('\n\n— — —\n\n');
+}
+function buildFB2(book, chapters){
+  const sections = chapters.map(ch => {
+    const paragraphs = chapterText(ch.content).split(/\n+/).filter(Boolean).map(p => `<p>${escapeXML(p)}</p>`).join('');
+    return `<section><title><p>${escapeXML(ch.title)}</p></title>${paragraphs}</section>`;
+  }).join('');
+  return `<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0">
+  <description>
+    <title-info>
+      <genre>prose</genre>
+      <author><first-name>${escapeXML(book.author.split(' ')[0] || '')}</first-name><last-name>${escapeXML(book.author.split(' ').slice(1).join(' ') || '')}</last-name></author>
+      <book-title>${escapeXML(book.title)}</book-title>
+      <lang>ru</lang>
+    </title-info>
+    <document-info>
+      <author><nickname>Слово</nickname></author>
+      <program-used>Слово demo</program-used>
+      <date value="2026-01-01">2026</date>
+      <id>${escapeXML(book.id)}</id>
+      <version>1.0</version>
+    </document-info>
+  </description>
+  <body>
+    <title><p>${escapeXML(book.title)}</p></title>
+    ${sections}
+  </body>
+</FictionBook>`;
+}
+function slugify(text){
+  return String(text).replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-').slice(0,80) || 'kniga';
+}
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function printBook(book, chapters){
+  const chapterHTML = chapters.map(ch => {
+    const paragraphs = chapterText(ch.content).split(/\n+/).filter(Boolean).map(p => `<p>${escapeHTML(p)}</p>`).join('');
+    return `<section class="chapter"><div class="chapter-kicker">Глава</div><h2>${escapeHTML(ch.title)}</h2>${paragraphs}</section>`;
+  }).join('');
+  const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${escapeHTML(book.title)}</title>
+  <style>
+    @page{size:A5;margin:18mm 16mm}
+    *{box-sizing:border-box}
+    body{margin:0;color:#1c1a17;font-family:Georgia,'Times New Roman',serif;font-size:11pt;line-height:1.62}
+    .title-page{min-height:90vh;display:flex;flex-direction:column;justify-content:center;text-align:center;page-break-after:always}
+    .author{font-size:10pt;letter-spacing:.2em;text-transform:uppercase;color:#7c7263;margin-bottom:18mm}
+    h1{font-size:28pt;line-height:1.05;font-weight:normal;margin:0 0 10mm}
+    .genre{font-size:10pt;letter-spacing:.18em;text-transform:uppercase;color:#b4432f}
+    .year{margin-top:22mm;font-size:9pt;color:#a99e8c}
+    .chapter{page-break-before:always}
+    .chapter-kicker{font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:#b4432f;margin-bottom:4mm}
+    h2{font-size:20pt;line-height:1.12;font-weight:normal;margin:0 0 7mm}
+    p{margin:0 0 3.2mm;text-align:justify;hyphens:auto}
+    .footer{margin-top:18mm;padding-top:4mm;border-top:1px solid #ddd;font-size:8pt;color:#a99e8c;text-align:center}
+  </style></head><body>
+  <div class="title-page"><div class="author">${escapeHTML(book.author)}</div><h1>${escapeHTML(book.title)}</h1><div class="genre">${escapeHTML(book.genre)}</div><div class="year">2026</div></div>
+  ${chapterHTML}
+  <div class="footer">Слово · демо-версия · ${escapeHTML(book.title)}</div>
+  </body></html>`;
+  const iframe = document.createElement('iframe');
+  iframe.style.position = 'fixed';
+  iframe.style.right = '0';
+  iframe.style.bottom = '0';
+  iframe.style.width = '1px';
+  iframe.style.height = '1px';
+  iframe.style.opacity = '0';
+  iframe.style.pointerEvents = 'none';
+  document.body.appendChild(iframe);
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(html);
+  doc.close();
+  setTimeout(() => {
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+    setTimeout(() => iframe.remove(), 60000);
+  }, 350);
+  showToast('Откроется печать — выберите «Сохранить как PDF»');
+}
+function doExport(){
+  persistCurrent();
+  const book = getBook();
+  const scope = document.querySelector('input[name="scope"]:checked').value;
+  const chapters = scope === 'chapter' ? [getChapter()] : book.chapters;
+  const base = slugify(book.title) + (scope === 'chapter' ? '-' + slugify(getChapter().title) : '');
+  if(selectedFormat === 'md'){
+    downloadFile(base + '.md', buildMarkdown(book, chapters), 'text/markdown;charset=utf-8');
+  }else if(selectedFormat === 'txt'){
+    downloadFile(base + '.txt', buildTxt(book, chapters), 'text/plain;charset=utf-8');
+  }else if(selectedFormat === 'fb2'){
+    downloadFile(base + '.fb2', buildFB2(book, chapters), 'application/xml;charset=utf-8');
+  }else if(selectedFormat === 'pdf'){
+    printBook(book, chapters);
+  }
+  exportModal.classList.remove('open');
+  exportModal.setAttribute('aria-hidden','true');
+  if(selectedFormat !== 'pdf') showToast('Файл сформирован');
+}
+function openExport(){
+  persistCurrent();
+  const book = getBook();
+  const words = totalWords(book);
+  $('#exportSummary').textContent = `${book.title} • ${book.chapters.length} глав • ${words.toLocaleString('ru-RU')} слов`;
+  exportModal.classList.add('open');
+  exportModal.setAttribute('aria-hidden','false');
+}
+function closeExport(){
+  exportModal.classList.remove('open');
+  exportModal.setAttribute('aria-hidden','true');
+}
+function bindEvents(){
+  bookList.addEventListener('click', e => {
+    const card = e.target.closest('[data-book]');
+    if(card) selectBook(card.dataset.book);
+  });
+  chapterList.addEventListener('click', e => {
+    const item = e.target.closest('[data-chapter]');
+    if(!item) return;
+    const action = e.target.closest('[data-act]');
+    if(action){
+      e.stopPropagation();
+      if(action.dataset.act === 'delete') deleteChapter(item.dataset.chapter);
+      if(action.dataset.act === 'up') moveChapter(item.dataset.chapter, -1);
+      if(action.dataset.act === 'down') moveChapter(item.dataset.chapter, 1);
+      return;
+    }
+    selectChapter(item.dataset.chapter);
+  });
+  editor.addEventListener('input', () => {
+    persistCurrent();
+    updateWordCount();
+    scheduleSave();
+  });
+  chapterTitle.addEventListener('input', () => {
+    const chapter = getChapter();
+    chapter.title = (chapterTitle.textContent || '').trim() || 'Без названия';
+    renderChapters();
+    scheduleSave();
+  });
+  chapterTitle.addEventListener('keydown', e => {
+    if(e.key === 'Enter'){ e.preventDefault(); chapterTitle.blur(); }
+  });
+  chapterTitle.addEventListener('blur', () => {
+    if(!(chapterTitle.textContent || '').trim()) chapterTitle.textContent = 'Без названия';
+    persistCurrent();
+    renderChapters();
+    scheduleSave();
+  });
+  editor.addEventListener('paste', e => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+  $('#formatBar').addEventListener('mousedown', e => {
+    if(e.target.closest('button')) e.preventDefault();
+  });
+  $('#formatBar').addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if(!button) return;
+    editor.focus();
+    const cmd = button.dataset.cmd;
+    if(cmd === 'formatBlock') document.execCommand(cmd, false, button.dataset.value);
+    else document.execCommand(cmd, false, null);
+    persistCurrent();
+    updateWordCount();
+    scheduleSave();
+  });
+  $('#themeToggle').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    saveState();
+  });
+  $('#focusToggle').addEventListener('click', () => {
+    document.body.classList.toggle('focus');
+    showToast(document.body.classList.contains('focus') ? 'Режим фокуса' : 'Обычный режим');
+  });
+  $('#aiToggle').addEventListener('click', () => {
+    document.body.classList.toggle('ai-open');
+  });
+  $('#aiClose').addEventListener('click', () => {
+    document.body.classList.remove('ai-open');
+  });
+  $('#sidebarToggle').addEventListener('click', () => {
+    document.body.classList.toggle('sidebar-open');
+  });
+  $('#exportBtn').addEventListener('click', openExport);
+  $('#closeExport').addEventListener('click', closeExport);
+  $('#cancelExport').addEventListener('click', closeExport);
+  exportModal.addEventListener('click', e => { if(e.target === exportModal) closeExport(); });
+  $('#formatGrid').addEventListener('click', e => {
+    const card = e.target.closest('[data-format]');
+    if(!card) return;
+    selectedFormat = card.dataset.format;
+    document.querySelectorAll('.format-card').forEach(el => el.classList.toggle('active', el === card));
+  });
+  $('#downloadBtn').addEventListener('click', doExport);
+  $('#newBook').addEventListener('click', addBook);
+  $('#addChapter').addEventListener('click', addChapter);
+  $('#splitChapter').addEventListener('click', splitChapter);
+  $('#resetDemo').addEventListener('click', resetDemo);
+  $('#aiActions').addEventListener('click', e => {
+    const chip = e.target.closest('[data-action]');
+    if(chip) runAction(chip.dataset.action);
+  });
+  aiForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const value = aiInput.value;
+    aiInput.value = '';
+    handleChat(value);
+  });
+  aiChat.addEventListener('click', e => {
+    const button = e.target.closest('[data-msg-action]');
+    if(button) handleMessageAction(button.dataset.msgAction, button.dataset.msgId);
+  });
+  document.addEventListener('keydown', e => {
+    const key = e.key.toLowerCase();
+    if((e.ctrlKey || e.metaKey) && key === 's'){
+      e.preventDefault();
+      persistCurrent();
+      saveState();
+      setSaveState('saved');
+      showToast('Сохранено');
+      return;
+    }
+    if((e.ctrlKey || e.metaKey) && (key === 'u' || key === 'p')){
+      e.preventDefault();
+      showToast('Демо: действие ограничено');
+      return;
+    }
+    if(e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i','j','c'].includes(key))){
+      e.preventDefault();
+      showToast('Демо: инструменты разработчика ограничены');
+      return;
+    }
+    if(e.key === 'Escape') closeExport();
+  });
+  document.addEventListener('contextmenu', e => {
+    if(!e.target.closest('#editor, .ai-msg, input, textarea')) {
+      e.preventDefault();
+      showToast('Демо: контекстное меню ограничено');
+    }
+  });
+  document.addEventListener('copy', e => {
+    if(!e.target.closest('#editor, .ai-msg, input, textarea')) {
+      e.preventDefault();
+      showToast('Копирование интерфейса отключено');
+    }
+  });
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 760) document.body.classList.remove('sidebar-open');
+    if(window.innerWidth > 1040) document.body.classList.remove('ai-open');
+  });
+}
+function init(){
+  applyTheme();
+  bindEvents();
+  loadChapter();
+  messages = [{
+    id: 'm0',
+    role: 'ai',
+    text: 'Здравствуйте. Я Муза — AI-редактор. Выберите действие слева или задайте вопрос. Я не меняю текст без вашего согласия.',
+    actions: []
+  }];
+  renderAIMessages();
+}
+init();
+</script>
+</body>
+</html>
